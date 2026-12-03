@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,16 +12,54 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -35,18 +73,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="./media/cb.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-649a1b8473fa0ec0926fa695c7d03636.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6ec549f17b3c1ad282086bf4a84b78d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-649a1b8473fa0ec0926fa695c7d03636.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4684db6bb62690c00dbbc78a9a7cc085.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a0b3f7cd7d48692388d7e8299213a83e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-4684db6bb62690c00dbbc78a9a7cc085.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,7 +118,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -102,6 +141,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -131,13 +171,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -231,6 +277,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -245,14 +292,14 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Calle Börstell</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -298,15 +345,19 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Name</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://borstell.github.io/misc/r4sl/">
+    <a class="dropdown-item" href="https://borstell.github.io/misc/r4sl">
  <span class="dropdown-text">R for SL linguistics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://borstell.github.io/misc/readelan">
+ <span class="dropdown-text">{readelan}</span></a>
   </li>  
     </ul>
   </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -314,8 +365,8 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -342,7 +393,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -366,139 +417,1112 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="in-progressforthcoming" class="level3">
 <h3 class="anchored" data-anchor-id="in-progressforthcoming">In progress/Forthcoming</h3>
-<p>Sargano, Allah Bux, Carla Miquel Blasco, Margaux Susman, <strong>Carl Börstell</strong> &amp; Vadim Kimmelman. BlinkFusionNet: Gated Multimodal Fusion for Robust Blink Event Detection in Sign Language Corpora. (Under review; Version January 1, 2026). <a href="https://doi.org/10.2139/ssrn.6135186" class="uri">https://doi.org/10.2139/ssrn.6135186</a></p>
+<p>…</p>
 </section>
 <section id="section" class="level3">
 <h3 class="anchored" data-anchor-id="section">2026</h3>
-<p>Kimmelman, Vadim, Anastasia Bauer, <strong>Carl Börstell</strong>, Jan Bulla, Allah Bux Sargano, Laurence Crettenand, Lorena Figueiredo, Anna Kuder, Hannah Lutzenberger, Dorcas Mihio, Marloes Oomen &amp; Roland Pfau. 2026. Kinematics of Negative Headshake in Seven Sign Languages. <em>Open Mind</em> (Online first). <a href="https://doi.org/10.1162/OPMI.a.394" class="uri">https://doi.org/10.1162/OPMI.a.394</a><br>
-[ bib | <a href="https://doi.org/10.1162/OPMI.a.394">www</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2026. Seeing Who Is Signing and With Which Hand. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Johanna Mesch &amp; Marc Schulder (eds.), <em>Proceedings of the LREC 2026 12th Workshop on the Representation and Processing of Sign Languages: Language in Motion</em>, 42–50. Palma de Mallorca, Spain: European Language Resources Association (ELRA). <a href="https://doi.org/10.63317/2b7gxto5x6rs" class="uri">https://doi.org/10.63317/2b7gxto5x6rs</a><br>
-[ <a href="misc/borstell_bib.html#borstell_seeing_2026">bib</a> | <a href="http://www.lrec-conf.org/proceedings/lrec2026/workshops/signlang/pdf/2026.signlang-1.5.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2026. Iconic plurality across modalities. In Olga Fischer, Kimi Akita &amp; Pamela Perniss (eds.), The Oxford Handbook of Iconicity in Language, 383–405. 1st edn. Oxford University Press. <a href="https://doi.org/10.1093/oxfordhb/9780192849489.013.0024" class="uri">https://doi.org/10.1093/oxfordhb/9780192849489.013.0024</a><br>
-[ <a href="misc/borstell_bib.html#borstell_iconic_2026">bib</a> | <a href="https://doi.org/10.1093/oxfordhb/9780192849489.013.0024.">www</a> | <a href="pdfs/borstell_iconic_plurality_across_modalities.pdf">pre-print</a> ]</p>
+<ul>
+<li><p>Sargano, Allah Bux, Carla Miquel Blasco, Margaux Susman, <strong>Carl Börstell</strong> &amp; Vadim Kimmelman. 2026. BlinkFusionNet: Gated multimodal fusion for robust blink event detection in sign language corpora. <em>Computer Vision and Image Understanding</em> 273. 104978. <a href="https://doi.org/10.1016/j.cviu.2026.104978" class="uri">https://doi.org/10.1016/j.cviu.2026.104978</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1016/j.cviu.2026.104978">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{sargano_blinkfusionnet_2026,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    title <span class="ot">=</span> {{BlinkFusionNet}<span class="sc">:</span> Gated multimodal fusion <span class="cf">for</span> robust blink event detection <span class="cf">in</span> sign language corpora},</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    volume <span class="ot">=</span> {<span class="dv">273</span>},</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    issn <span class="ot">=</span> {<span class="dv">10773142</span>},</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    shorttitle <span class="ot">=</span> {{BlinkFusionNet}},</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    doi <span class="ot">=</span> {<span class="fl">10.1016</span><span class="sc">/</span>j.cviu.<span class="fl">2026.104978</span>},</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    language <span class="ot">=</span> {en},</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    journal <span class="ot">=</span> {Computer Vision and Image Understanding},</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    author <span class="ot">=</span> {Sargano, Allah Bux and Blasco, Carla Miquel and Susman, Margaux and Börstell, Carl and Kimmelman, Vadim},</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    month <span class="ot">=</span> nov,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2026</span>},</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    pages <span class="ot">=</span> {<span class="dv">104978</span>},</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p>Kimmelman, Vadim, Anastasia Bauer, <strong>Carl Börstell</strong>, Jan Bulla, Allah Bux Sargano, Laurence Crettenand, Lorena Figueiredo, Anna Kuder, Hannah Lutzenberger, Dorcas Mihio, Marloes Oomen &amp; Roland Pfau. 2026. Kinematics of Negative Headshake in Seven Sign Languages. <em>Open Mind</em> 10. 1636–1677. <a href="https://doi.org/10.1162/OPMI.a.394" class="uri">https://doi.org/10.1162/OPMI.a.394</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1162/OPMI.a.394">www</a> | <a href="https://direct.mit.edu/opmi/article-pdf/doi/10.1162/OPMI.a.394/2629050/opmi.a.394.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{kimmelman_kinematics_2026,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Kimmelman, Vadim and Bauer, Anastasia and Börstell, Carl and Bulla, Jan and Sargano, Allah Bux and Crettenand, Laurence and Figueiredo, Lorena and Kuder, Anna and Lutzenberger, Hannah and Mihio, Dorcas and Oomen, Marloes and Pfau, Roland},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Kinematics of Negative Headshake <span class="cf">in</span> Seven Sign Languages},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Open Mind},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">10</span>},</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">1636</span><span class="sc">--</span><span class="dv">1677</span>},</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2026</span>},</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> {<span class="dv">10</span>},</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  issn <span class="ot">=</span> {<span class="dv">2470-2986</span>},</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1162</span><span class="sc">/</span>OPMI.a<span class="fl">.394</span>},</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>doi.org<span class="sc">/</span><span class="fl">10.1162</span><span class="sc">/</span>OPMI.a<span class="fl">.394</span>},</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2026. Seeing Who Is Signing and With Which Hand. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Johanna Mesch &amp; Marc Schulder (eds.), <em>Proceedings of the LREC 2026 12th Workshop on the Representation and Processing of Sign Languages: Language in Motion</em>, 42–50. Palma de Mallorca, Spain: European Language Resources Association (ELRA). <a href="https://doi.org/10.63317/2b7gxto5x6rs" class="uri">https://doi.org/10.63317/2b7gxto5x6rs</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.63317/2b7gxto5x6rs">www</a> | <a href="http://www.lrec-conf.org/proceedings/lrec2026/workshops/signlang/pdf/2026.signlang-1.5.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{borstell_seeing_2026,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Seeing Who Is Signing and With Which Hand},</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {Proceedings of the {LREC} <span class="dv">2026</span> <span class="dv">12</span>th Workshop on the Representation and Processing of Sign Languages<span class="sc">:</span> Language <span class="cf">in</span> Motion},</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> {May},</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2026</span>},</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">42</span><span class="sc">--</span><span class="dv">50</span>},</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Palma, Mallorca, Spain},</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {European Language Resources <span class="fu">Association</span> (ELRA)},</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {Efthimiou, Eleni and Fotinea, Stavroula<span class="sc">-</span>Evita and Hanke, Thomas and A. Hochgesang, Julie and Mesch, Johanna and Schulder, Marc},</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.63317</span><span class="sc">/</span><span class="dv">2</span>b7gxto5x6rs},</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2026. Iconic plurality across modalities. In Olga Fischer, Kimi Akita &amp; Pamela Perniss (eds.), The Oxford Handbook of Iconicity in Language, 383–405. Oxford University Press. <a href="https://doi.org/10.1093/oxfordhb/9780192849489.013.0024" class="uri">https://doi.org/10.1093/oxfordhb/9780192849489.013.0024</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1093/oxfordhb/9780192849489.013.0024">www</a> | <a href="pdfs/borstell_iconic_2026.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>incollection{borstell_iconic_2026,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    title <span class="ot">=</span> {Iconic plurality across modalities},</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    isbn <span class="ot">=</span> {<span class="dv">978-0-19-284948-9</span> <span class="dv">978-0-19-194460-4</span>},</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    doi <span class="ot">=</span> {<span class="fl">10.1093</span><span class="sc">/</span>oxfordhb<span class="sc">/</span><span class="dv">9780192849489</span>.<span class="fl">013.0024</span>},</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    language <span class="ot">=</span> {en},</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    booktitle <span class="ot">=</span> {The {Oxford} {Handbook} of {Iconicity} <span class="cf">in</span> {Language}},</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    publisher <span class="ot">=</span> {Oxford University Press},</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    editor <span class="ot">=</span> {Fischer, Olga and Akita, Kimi and Perniss, Pamela},</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    month <span class="ot">=</span> jan,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2026</span>},</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    pages <span class="ot">=</span> {<span class="dv">383</span><span class="sc">--</span><span class="dv">405</span>},</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2026. readelan: Read “ELAN” Files. R package. <a href="https://doi.org/10.32614/CRAN.package.readelan" class="uri">https://doi.org/10.32614/CRAN.package.readelan</a>.<br>
+</p>
+<ul>
+<li><a href="https://CRAN.R-project.org/package=readelan">www</a> | <a href="https://borstell.github.io/misc/readelan">docs</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>book{borstell_readelan_2026,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    title <span class="ot">=</span> {{readelan}<span class="sc">:</span> Read <span class="st">'{ELAN}'</span> Files},</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>CRAN.R<span class="sc">-</span>project.org<span class="sc">/</span>package<span class="ot">=</span>readelan},</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    doi <span class="ot">=</span> {<span class="fl">10.32614</span><span class="sc">/</span>CRAN.package.readelan},</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2026</span>},</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    annote <span class="ot">=</span> {R package version <span class="dv">0</span>.<span class="fl">1.0</span>},</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-1" class="level3">
 <h3 class="anchored" data-anchor-id="section-1">2025</h3>
-<p>Miquel, Carla, Allah Bux Sargano, Margaux Susman, <strong>Carl Börstell</strong> &amp; Vadim Kimmelman. 2025. Deep BlinkNet: A Hybrid CNN–ConvLSTM Model with Eye-Guided Attention for Detecting Blinks in Sign Language Videos. In <em>2025 International Conference on Frontiers of Information Technology (FIT)</em>, 1–6. <a href="https://doi.org/10.1109/FIT67061.2025.11333637" class="uri">https://doi.org/10.1109/FIT67061.2025.11333637</a><br>
-[ <a href="misc/borstell_bib.html#miquel_deep_2026">bib</a> | <a href="https://ieeexplore.ieee.org/abstract/document/11333637">www</a> ]</p>
-<p><strong>Börstell, Carl</strong>, Pia Simper-Allen, Eira Balkstam &amp; Thomas Björkstrand. 2025. Approaching lexical variation in Swedish Sign Language. <em>Glossa: a journal of general linguistics 10</em>(1). <a href="https://doi.org/10.16995/glossa.20108" class="uri">https://doi.org/10.16995/glossa.20108</a><br>
-[ <a href="misc/borstell_bib.html#borstell_approaching_2025">bib</a> | <a href="https://doi.org/10.16995/glossa.20108">www</a> ]</p>
-<p><strong>Börstell, Carl</strong> &amp; Ryan Lepic. 2025. Non-signers favor two-handed gestures when expressing inherently plural meanings. <em>Linguistics Vanguard</em> 11(1): 545-557. <a href="https://doi.org/10.1515/lingvan-2024-0181" class="uri">https://doi.org/10.1515/lingvan-2024-0181</a><br>
-[ <a href="misc/borstell_bib.html#borstell_nonsigners_2025">bib</a> | <a href="https://doi.org/10.1515/lingvan-2024-0181">www</a> ]</p>
-<p>Simper-Allen, Pia &amp; <strong>Carl Börstell</strong>. 2025. Depicting handshapes for animate referents in Swedish Sign Language. <em>Open Linguistics</em> 11(1): 20250048. <a href="https://doi.org/10.1515/opli-2025-0048" class="uri">https://doi.org/10.1515/opli-2025-0048</a><br>
-[ <a href="misc/borstell_bib.html#simper-allen_depicting_2025">bib</a> | <a href="https://doi.org/10.1515/opli-2025-0048">www</a> ]</p>
+<ul>
+<li><p>Miquel, Carla, Allah Bux Sargano, Margaux Susman, <strong>Carl Börstell</strong> &amp; Vadim Kimmelman. 2025. Deep BlinkNet: A Hybrid CNN–ConvLSTM Model with Eye-Guided Attention for Detecting Blinks in Sign Language Videos. In <em>2025 International Conference on Frontiers of Information Technology (FIT)</em>, 1–6. <a href="https://doi.org/10.1109/FIT67061.2025.11333637" class="uri">https://doi.org/10.1109/FIT67061.2025.11333637</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1109/FIT67061.2025.11333637">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{miquel_deep_2025,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    address <span class="ot">=</span> {Islamabad, Pakistan},</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    title <span class="ot">=</span> {Deep {BlinkNet}<span class="sc">:</span> A {Hybrid} {CNN}–{ConvLSTM} Model with Eye<span class="sc">-</span>Guided Attention <span class="cf">for</span> Detecting Blinks <span class="cf">in</span> Sign Language Videos},</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    isbn <span class="ot">=</span> {<span class="dv">979-8-3315-7480-2</span>},</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    shorttitle <span class="ot">=</span> {Deep {BlinkNet}},</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>ieeexplore.ieee.org<span class="sc">/</span>document<span class="sc">/</span><span class="dv">11333637</span><span class="sc">/</span>},</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    doi <span class="ot">=</span> {<span class="fl">10.1109</span><span class="sc">/</span>FIT67061.<span class="fl">2025.11333637</span>},</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    booktitle <span class="ot">=</span> {<span class="dv">2025</span> {International} {Conference} on {Frontiers} of {Information} {Technology} ({FIT})},</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    publisher <span class="ot">=</span> {IEEE},</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    author <span class="ot">=</span> {Miquel, Carla and Sargano, Allah Bux and Susman, Margaux and Börstell, Carl and Kimmelman, Vadim},</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    month <span class="ot">=</span> dec,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2025</span>},</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    pages <span class="ot">=</span> {<span class="dv">1</span><span class="sc">--</span><span class="dv">6</span>},</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>, Pia Simper-Allen, Eira Balkstam &amp; Thomas Björkstrand. 2025. Approaching lexical variation in Swedish Sign Language. <em>Glossa: a journal of general linguistics 10</em>(1). 20108. <a href="https://doi.org/10.16995/glossa.20108" class="uri">https://doi.org/10.16995/glossa.20108</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.16995/glossa.20108">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_approaching_2025,</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Approaching lexical variation <span class="cf">in</span> {Swedish Sign Language}},</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">10</span>},</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  issn <span class="ot">=</span> {<span class="dv">2397-1835</span>},</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.16995</span><span class="sc">/</span>glossa<span class="fl">.20108</span>},</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">1</span>},</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Glossa<span class="sc">:</span> a journal of general linguistics},</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Simper<span class="sc">-</span>Allen, Pia and Balkstam, Eira and Björkstrand, Thomas},</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2025</span>},</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">20108</span>},</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong> &amp; Ryan Lepic. 2025. Non-signers favor two-handed gestures when expressing inherently plural meanings. <em>Linguistics Vanguard</em> 11(1). 545–557. <a href="https://doi.org/10.1515/lingvan-2024-0181" class="uri">https://doi.org/10.1515/lingvan-2024-0181</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1515/lingvan-2024-0181">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_nonsigners_2025,</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Lepic, Ryan},</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Non<span class="sc">-</span>signers favor two<span class="sc">-</span>handed gestures when expressing inherently plural meanings},</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Linguistics Vanguard},</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">11</span>},</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">1</span>},</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">545</span><span class="sc">--</span><span class="dv">557</span>},</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1515</span><span class="sc">/</span>lingvan<span class="dv">-2024-0181</span>},</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  issn <span class="ot">=</span> {<span class="dv">2199-174</span>X},</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  copyright <span class="ot">=</span> {http<span class="sc">:</span><span class="er">//</span>creativecommons.org<span class="sc">/</span>licenses<span class="sc">/</span>by<span class="sc">/</span><span class="fl">4.0</span>},</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2025</span>},</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p>Simper-Allen, Pia &amp; <strong>Carl Börstell</strong>. 2025. Depicting handshapes for animate referents in Swedish Sign Language. <em>Open Linguistics</em> 11(1). 20250048. <a href="https://doi.org/10.1515/opli-2025-0048" class="uri">https://doi.org/10.1515/opli-2025-0048</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1515/opli-2025-0048">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{simper<span class="sc">-</span>allen_2025_depicting,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Depicting handshapes <span class="cf">for</span> animate referents <span class="cf">in</span> {Swedish Sign Language}},</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Simper<span class="sc">-</span>Allen, Pia and Börstell, Carl},</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">20250048</span>},</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">11</span>},</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">1</span>},</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Open Linguistics},</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1515</span><span class="sc">/</span>opli<span class="dv">-2025-0048</span>},</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2025</span>},</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-2" class="level3">
 <h3 class="anchored" data-anchor-id="section-2">2024</h3>
-<p><strong>Börstell, Carl</strong>, Adam Schembri &amp; Onno Crasborn. 2024. Sign duration and signing rate in British Sign Language, Dutch Sign Language and Swedish Sign Language. <em>Glossa Psycholinguistics</em> 3(1): 1-15. <a href="https://doi.org/10.5070/G60111915" class="uri">https://doi.org/10.5070/G60111915</a><br>
-[ <a href="misc/borstell_bib.html#borstell_sign_2024">bib</a> | <a href="https://doi.org/10.5070/G60111915">www</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2024. Finding continuers in Swedish Sign language. <em>Linguistics Vanguard</em> 10(1): 537-548. <a href="https://doi.org/10.1515/lingvan-2024-0025" class="uri">https://doi.org/10.1515/lingvan-2024-0025</a><br>
-[ <a href="misc/borstell_bib.html#borstell_finding_2024">bib</a> | <a href="https://doi.org/10.1515/lingvan-2024-0025">www</a> ]</p>
-<p>Koptjevskaja Tamm, Maria, Matti Miestamo &amp; <strong>Carl Börstell</strong>. 2024. A cross-linguistic study of lexical and derived antonymy. <em>Linguistics 62</em>(6): 1417–1472. <a href="https://doi.org/10.1515/ling-2023-0140" class="uri">https://doi.org/10.1515/ling-2023-0140</a><br>
-[ <a href="misc/borstell_bib.html#koptjevskaja-tamm_cross-linguistic_2024">bib</a> | <a href="https://doi.org/10.1515/ling-2023-0140">www</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2024. Evaluating the Alignment of Utterances in the Swedish Sign Language Corpus. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Johanna Mesch &amp; Marc Schulder (eds.), <em>Proceedings of the LREC-COLING 2024 11th Workshop on the Representation and Processing of Sign Languages: Evaluation of Sign Language Resources</em>, 22–31. Torino, Italy: ELRA Language Resources Association (ELRA) and the International Committee on Computational Linguistics (ICCL). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24003.pdf" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/24003.pdf</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_evaluating_2024">bib</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24003.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2024. How to Approach Lexical Variation in Sign Language Corpora. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Johanna Mesch &amp; Marc Schulder (eds.), <em>Proceedings of the LREC-COLING 2024 11th Workshop on the Representation and Processing of Sign Languages: Evaluation of Sign Language Resources</em>, 222–229. Torino, Italy: ELRA Language Resources Association (ELRA) and the International Committee on Computational Linguistics (ICCL). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24026.pdf" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/24026.pdf</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_how_2024">bib</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24026.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2024. Better letter: iconicity in the manual alphabets of American Sign Language and Swedish Sign Language. <em>Language and Cognition 16</em>(4): 1272–1295. <a href="https://doi.org/10.1017/langcog.2024.5" class="uri">https://doi.org/10.1017/langcog.2024.5</a><br>
-[ <a href="misc/borstell_bib.html#borstell_better_2024">bib</a> | <a href="https://doi.org/10.1017/langcog.2024.5">www</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>, Adam Schembri &amp; Onno Crasborn. 2024. Sign duration and signing rate in British Sign Language, Dutch Sign Language and Swedish Sign Language. <em>Glossa Psycholinguistics</em> 3(1). 1–15. <a href="https://doi.org/10.5070/G60111915" class="uri">https://doi.org/10.5070/G60111915</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.5070/G60111915">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_sign_2024,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Sign duration and signing rate <span class="cf">in</span> {British Sign Language}, {Dutch Sign Language} and {Swedish Sign Language}},</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">3</span>},</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  issn <span class="ot">=</span> {<span class="dv">2767-0279</span>},</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>escholarship.org<span class="sc">/</span>uc<span class="sc">/</span>item<span class="sc">/</span><span class="dv">2</span>v97261t},</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.5070</span><span class="sc">/</span>G60111915},</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">1</span>},</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Glossa Psycholinguistics},</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Schembri, Adam and Crasborn, Onno},</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2024</span>},</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2024. Finding continuers in Swedish Sign language. <em>Linguistics Vanguard</em> 10(1). 537–548. <a href="https://doi.org/10.1515/lingvan-2024-0025" class="uri">https://doi.org/10.1515/lingvan-2024-0025</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1515/lingvan-2024-0025">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_finding_2024,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Finding continuers <span class="cf">in</span> {Swedish Sign Language}},</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  copyright <span class="ot">=</span> {http<span class="sc">:</span><span class="er">//</span>creativecommons.org<span class="sc">/</span>licenses<span class="sc">/</span>by<span class="sc">/</span><span class="fl">4.0</span>},</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  issn <span class="ot">=</span> {<span class="dv">2199-174</span>X},</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1515</span><span class="sc">/</span>lingvan<span class="dv">-2024-0025</span>},</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Linguistics Vanguard},</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">10</span>},</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">1</span>},</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">537</span><span class="sc">--</span><span class="dv">548</span>},</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2024</span>},</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p>Koptjevskaja Tamm, Maria, Matti Miestamo &amp; <strong>Carl Börstell</strong>. 2024. A cross-linguistic study of lexical and derived antonymy. <em>Linguistics 62</em>(6). 1417–1472. <a href="https://doi.org/10.1515/ling-2023-0140" class="uri">https://doi.org/10.1515/ling-2023-0140</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1515/ling-2023-0140">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{koptjevskaja<span class="sc">-</span>tamm_cross<span class="sc">-</span>linguistic_2024,</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {A cross<span class="sc">-</span>linguistic study of lexical and derived antonymy},</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>doi.org<span class="sc">/</span><span class="fl">10.1515</span><span class="sc">/</span>ling<span class="dv">-2023-0140</span>},</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {doi<span class="sc">:</span><span class="fl">10.1515</span><span class="sc">/</span>ling<span class="dv">-2023-0140</span>},</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Linguistics},</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">62</span>},</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">6</span>},</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">1417</span><span class="sc">--</span><span class="dv">1472</span>},</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Koptjevskaja<span class="sc">-</span>Tamm, Maria and Miestamo, Matti and Börstell, Carl},</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2024</span>},</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2024. Evaluating the Alignment of Utterances in the Swedish Sign Language Corpus. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Johanna Mesch &amp; Marc Schulder (eds.), <em>Proceedings of the LREC-COLING 2024 11th Workshop on the Representation and Processing of Sign Languages: Evaluation of Sign Language Resources</em>, 22–31. Torino, Italy: ELRA Language Resources Association (ELRA) and the International Committee on Computational Linguistics (ICCL). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24003.html" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/24003.html</a>.<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24003.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{borstell_evaluating_2024,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Torino, Italy},</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Evaluating the Alignment of Utterances <span class="cf">in</span> the {Swedish Sign Language} Corpus},</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  isbn <span class="ot">=</span> {<span class="dv">978-2-493-81430-2</span>},</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>www.sign<span class="sc">-</span>lang.uni<span class="sc">-</span>hamburg.de<span class="sc">/</span>lrec<span class="sc">/</span>pub<span class="sc">/</span><span class="fl">24026.</span>html},</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  language <span class="ot">=</span> {english},</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {Proceedings of the {LREC}<span class="sc">-</span>{COLING} <span class="dv">2024</span> <span class="dv">11</span>th Workshop on the Representation and Processing of Sign Languages<span class="sc">:</span> Evaluation of Sign Language Resources},</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {ELRA Language Resources <span class="fu">Association</span> (ELRA) and the International Committee on Computational <span class="fu">Linguistics</span> (ICCL)},</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {Efthimiou, Eleni and Fotinea, Stavroula<span class="sc">-</span>Evita and Hanke, Thomas and Hochgesang, Julie A. and Mesch, Johanna and Schulder, Marc},</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> may,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2024</span>},</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">222</span><span class="sc">--</span><span class="dv">229</span>},</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2024. How to Approach Lexical Variation in Sign Language Corpora. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Johanna Mesch &amp; Marc Schulder (eds.), <em>Proceedings of the LREC-COLING 2024 11th Workshop on the Representation and Processing of Sign Languages: Evaluation of Sign Language Resources</em>, 222–229. Torino, Italy: ELRA Language Resources Association (ELRA) and the International Committee on Computational Linguistics (ICCL). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24026.html" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/24026.html</a>.<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24026.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{borstell_how_2024,</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Torino, Italy},</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {How to Approach Lexical Variation <span class="cf">in</span> Sign Language Corpora},</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  isbn <span class="ot">=</span> {<span class="dv">978-2-493-81430-2</span>},</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>www.sign<span class="sc">-</span>lang.uni<span class="sc">-</span>hamburg.de<span class="sc">/</span>lrec<span class="sc">/</span>pub<span class="sc">/</span><span class="fl">24026.</span>html},</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  language <span class="ot">=</span> {english},</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {Proceedings of the {LREC}<span class="sc">-</span>{COLING} <span class="dv">2024</span> <span class="dv">11</span>th Workshop on the Representation and Processing of Sign Languages<span class="sc">:</span> Evaluation of Sign Language Resources},</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {ELRA Language Resources <span class="fu">Association</span> (ELRA) and the International Committee on Computational <span class="fu">Linguistics</span> (ICCL)},</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {Efthimiou, Eleni and Fotinea, Stavroula<span class="sc">-</span>Evita and Hanke, Thomas and Hochgesang, Julie A. and Mesch, Johanna and Schulder, Marc},</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> may,</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2024</span>},</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">222</span><span class="sc">--</span><span class="dv">229</span>},</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2024. Better letter: iconicity in the manual alphabets of American Sign Language and Swedish Sign Language. <em>Language and Cognition 16</em>(4). 1272–1295. <a href="https://doi.org/10.1017/langcog.2024.5" class="uri">https://doi.org/10.1017/langcog.2024.5</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1017/langcog.2024.5">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_better_2024,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Better letter<span class="sc">:</span> iconicity <span class="cf">in</span> the manual alphabets of {American Sign Language} and {Swedish Sign Language}},</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Language and Cognition},</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2024</span>},</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">1272</span><span class="sc">--</span><span class="dv">1295</span>},</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">16</span>},</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">4</span>},</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1017</span><span class="sc">/</span>langcog.<span class="fl">2024.5</span>},</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-3" class="level3">
 <h3 class="anchored" data-anchor-id="section-3">2023</h3>
-<p>Kimmelman, Vadim &amp; <strong>Carl Börstell</strong>. 2023. Word classes in sign languages. In Eva van Lier (ed.), <em>The Oxford Handbook of Word Classes</em>, 809-829. New York, NY: Oxford University Press. <a href="https://global.oup.com/academic/product/the-oxford-handbook-of-word-classes-9780198852889" class="uri">https://global.oup.com/academic/product/the-oxford-handbook-of-word-classes-9780198852889</a><br>
-[ <a href="misc/borstell_bib.html#kimmelman_word_2023">bib</a> | <a href="https://ling.auf.net/lingbuzz/005964">pre-print</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2023. Ableist Language <em>Teching</em> over Sign Language Research. In <em>Proceedings of the Second Workshop on Resources and Representations for Under-Resourced Languages and Domains (RESOURCEFUL-2023)</em>, 1-10, Tórshavn, the Faroe Islands. Association for Computational Linguistics. <a href="https://aclanthology.org/2023.resourceful-1.1" class="uri">https://aclanthology.org/2023.resourceful-1.1</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_ableist_2023">bib</a> | <a href="https://aclanthology.org/2023.resourceful-1.1">www</a> | <a href="https://aclanthology.org/2023.resourceful-1.1.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2023. Lexical comprehension within and across sign languages of Belgium, China and the Netherlands. <em>Glossa: a journal of general linguistics</em> 8(1). <a href="https://doi.org/10.16995/glossa.9902" class="uri">https://doi.org/10.16995/glossa.9902</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_lexical_2023">bib</a> | <a href="https://doi.org/10.16995/glossa.9902">www</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2023. Extracting Sign Language Articulation from Videos with MediaPipe. In <em>Proceedings of the 24th Nordic Conference on Computational Linguistics (NoDaLiDa)</em> (NEALT Proceedings Series, No.&nbsp;52), 169-178. Tórshavn, Faroe Islands: University of Tartu Library. <a href="https://aclanthology.org/2023.nodalida-1.18" class="uri">https://aclanthology.org/2023.nodalida-1.18</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_extracting_2023">bib</a> | <a href="https://aclanthology.org/2023.nodalida-1.18">www</a> | <a href="https://aclanthology.org/2023.nodalida-1.18.pdf">pdf</a> ]</p>
+<ul>
+<li><p>Kimmelman, Vadim &amp; <strong>Carl Börstell</strong>. 2023. Word classes in sign languages. In Eva van Lier (ed.), <em>The Oxford Handbook of Word Classes</em>, 809–829. New York, NY: Oxford University Press. <a href="https://doi.org/10.1093/oxfordhb/9780198852889.013.32" class="uri">https://doi.org/10.1093/oxfordhb/9780198852889.013.32</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1093/oxfordhb/9780198852889.013.32">www</a> | <a href="pdfs/kimmelman_word_2023.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>incollection{kimmelman_word_2023,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Word Classes <span class="cf">in</span> Sign Languages},</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  isbn <span class="ot">=</span> {<span class="dv">978-0-19-885288-9</span> <span class="dv">978-0-19-188718-5</span>},</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>academic.oup.com<span class="sc">/</span>edited<span class="sc">-</span>volume<span class="sc">/</span><span class="dv">55353</span><span class="sc">/</span>chapter<span class="sc">/</span><span class="dv">431218048</span>},</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  language <span class="ot">=</span> {en},</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {{The Oxford Handbook of Word Classes}},</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {Oxford University Press},</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Kimmelman, Vadim and Börstell, Carl},</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {{van Lier}, Eva},</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> dec,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2023</span>},</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1093</span><span class="sc">/</span>oxfordhb<span class="sc">/</span><span class="dv">9780198852889</span>.<span class="fl">013.32</span>},</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">809</span><span class="sc">--</span><span class="dv">830</span>},</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2023. Ableist Language <em>Teching</em> over Sign Language Research. In <em>Proceedings of the Second Workshop on Resources and Representations for Under-Resourced Languages and Domains (RESOURCEFUL-2023)</em>, 1–10, Tórshavn, the Faroe Islands. Association for Computational Linguistics. <a href="https://aclanthology.org/2023.resourceful-1.1" class="uri">https://aclanthology.org/2023.resourceful-1.1</a>.<br>
+</p>
+<ul>
+<li><a href="https://aclanthology.org/2023.resourceful-1.1">www</a> | <a href="https://aclanthology.org/2023.resourceful-1.1.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{borstell_ableist_2023,</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Ableist Language Teching over Sign Language Research},</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {Proceedings of the Second Workshop on Resources and Representations <span class="cf">for</span> Under<span class="sc">-</span>Resourced Languages and Domains {(RESOURCEFUL<span class="dv">-2023</span>)}},</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2023</span>},</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Tórshavn, the Faroe Islands},</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {Association <span class="cf">for</span> Computational Linguistics},</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>aclanthology.org<span class="sc">/</span><span class="fl">2023.</span>resourceful<span class="fl">-1.1</span>},</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">1</span><span class="sc">--</span><span class="dv">10</span>},</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2023. Lexical comprehension within and across sign languages of Belgium, China and the Netherlands. <em>Glossa: a journal of general linguistics</em> 8(1). <a href="https://doi.org/10.16995/glossa.9902" class="uri">https://doi.org/10.16995/glossa.9902</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.16995/glossa.9902">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_lexical_2023,</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Lexical comprehension within and across sign languages of {Belgium}, {China} and the {Netherlands}},</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">8</span>},</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  issn <span class="ot">=</span> {<span class="dv">2397-1835</span>},</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>www.glossa<span class="sc">-</span>journal.org<span class="sc">/</span>article<span class="sc">/</span>id<span class="sc">/</span><span class="dv">9902</span><span class="sc">/</span>},</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.16995</span><span class="sc">/</span>glossa<span class="fl">.9902</span>},</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">1</span>},</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Glossa<span class="sc">:</span> a journal of general linguistics},</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2023</span>},</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2023. Extracting Sign Language Articulation from Videos with MediaPipe. In <em>Proceedings of the 24th Nordic Conference on Computational Linguistics (NoDaLiDa)</em> (NEALT Proceedings Series, No.&nbsp;52), 169–178. Tórshavn, Faroe Islands: University of Tartu Library. <a href="https://aclanthology.org/2023.nodalida-1.18" class="uri">https://aclanthology.org/2023.nodalida-1.18</a>.<br>
+</p>
+<ul>
+<li><a href="https://aclanthology.org/2023.nodalida-1.18">www</a> | <a href="https://aclanthology.org/2023.nodalida-1.18.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{borstell_extracting_2023,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Extracting Sign Language Articulation from Videos with MediaPipe},</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Bö}rstell, Carl},</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {{Proceedings of the <span class="dv">24</span>th Nordic Conference on Computational <span class="fu">Linguistics</span> (NoDaLiDa)}},</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2023</span>},</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Tórshavn, Faroe Islands},</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {University of Tartu Library},</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>aclanthology.org<span class="sc">/</span><span class="fl">2023.</span>nodalida<span class="fl">-1.18</span>},</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">169</span><span class="sc">--</span><span class="dv">178</span>},</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  series <span class="ot">=</span> {{NEALT Proceedings Series, No. <span class="dv">52</span>}},</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-4" class="level3">
 <h3 class="anchored" data-anchor-id="section-4">2022</h3>
-<p><strong>Börstell, Carl</strong>. 2022. Searching and Utilizing Corpora. In Jordan Fenlon &amp; Julie A. Hochgesang (eds.), <em>Signed Language Corpora</em> (Sociolinguistics in Deaf Communities 25), 90-127. Washington, DC: Gallaudet University Press. <a href="https://gupress.gallaudet.edu/signed-language-corpora.html" class="uri">https://gupress.gallaudet.edu/signed-language-corpora.html</a><br>
-[ <a href="misc/borstell_bib.html#borstell_searching_2022">bib</a> | <a href="https://gupress.gallaudet.edu/Books/S/Signed-Language-Corpora">www</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2022. Introducing the signglossR Package. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Jette Kristoffersen, Johanna Mesch &amp; Marc Schulder (eds.), <em>Proceedings of the LREC2022 10th Workshop on the Representation and Processing of Sign Languages: Multilingual Sign Language Resources</em>, 16-23. Marseille, France: European Language Resources Association (ELRA). <a href="https://aclanthology.org/2022.signlang-1.3/" class="uri">https://aclanthology.org/2022.signlang-1.3/</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_introducing_2022">bib</a> | <a href="https://aclanthology.org/2022.signlang-1.3/">www</a> | <a href="https://aclanthology.org/2022.signlang-1.3.pdf">pdf</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2022. Searching and Utilizing Corpora. In Jordan Fenlon &amp; Julie A. Hochgesang (eds.), <em>Signed Language Corpora</em> (Sociolinguistics in Deaf Communities 25), 90–127. Washington, DC: Gallaudet University Press. <a href="https://doi.org/10.2307/j.ctv2rcnfhc.9" class="uri">https://doi.org/10.2307/j.ctv2rcnfhc.9</a><br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.2307/j.ctv2rcnfhc.9">www</a> | <a href="pdfs/borstell_searching_2022.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>incollection{borstell_searching_2022,</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Washington, DC},</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  series <span class="ot">=</span> {Sociolinguistics <span class="cf">in</span> deaf communities},</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Searching and Utilizing Corpora},</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {Signed Language Corpora},</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  isbn <span class="ot">=</span> {<span class="dv">978-1-954622-06-7</span> <span class="dv">978-1-954622-05-0</span>},</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">25</span>},</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {Gallaudet University Press},</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {B{\<span class="st">"o}rstell, Carl},</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="st">  editor = {Fenlon, Jordan and Hochgesang, Julie A.},</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="st">  year = {2022},</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="st">  pages = {90--127},</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="st">  doi = {10.2307/j.ctv2rcnfhc.9}</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="st">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2022. Introducing the signglossR Package. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Jette Kristoffersen, Johanna Mesch &amp; Marc Schulder (eds.), <em>Proceedings of the LREC2022 10th Workshop on the Representation and Processing of Sign Languages: Multilingual Sign Language Resources</em>, 16–23. Marseille, France: European Language Resources Association (ELRA). <a href="https://aclanthology.org/2022.signlang-1.3/" class="uri">https://aclanthology.org/2022.signlang-1.3/</a>.<br>
+</p>
+<ul>
+<li><a href="https://aclanthology.org/2022.signlang-1.3/">www</a> | <a href="https://aclanthology.org/2022.signlang-1.3.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{borstell_introducing_2022,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Introducing the {signglossR} Package},</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">16</span><span class="sc">--</span><span class="dv">23</span>},</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {Efthimiou, Eleni and Fotinea, Stavroula<span class="sc">-</span>Evita and Hanke, Thomas and Hochgesang, Julie A. and Kristoffersen, Jette and Mesch, Johanna and Schulder, Marc},</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {Proceedings of the {LREC2022} <span class="dv">10</span>th Workshop on the Representation and Processing of Sign Languages<span class="sc">:</span> Multilingual Sign Language Resources},</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  maintitle <span class="ot">=</span> {{<span class="dv">13</span>th International Conference on Language Resources and <span class="fu">Evaluation</span> ({LREC} <span class="dv">2022</span>)}},</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {{European Language Resources <span class="fu">Association</span> (ELRA)}},</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Marseille, France},</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  day <span class="ot">=</span> {<span class="dv">25</span>},</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> jun,</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2022</span>},</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>  isbn <span class="ot">=</span> {<span class="dv">979-10-95546-86-3</span>},</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>  language <span class="ot">=</span> {english},</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>aclanthology.org<span class="sc">/</span><span class="fl">2022.</span>signlang<span class="fl">-1.3</span><span class="sc">/</span>}</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-5" class="level3">
 <h3 class="anchored" data-anchor-id="section-5">2020</h3>
-<p><strong>Börstell, Carl</strong>, Onno Crasborn &amp; Lori Whynot. 2020. Measuring Lexical Similarity across Sign Languages in Global Signbank. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Jette Kristoffersen &amp; Johanna Mesch (eds.), <em>Proceedings of the LREC2020 9th Workshop on the Representation and Processing of Sign Languages: Sign Language Resources in the Service of the Language Community, Technological Challenges and Application Perspectives</em>, 21-26. Marseille, France: European Language Resources Association (ELRA). <a href="https://aclanthology.org/2020.signlang-1.4/" class="uri">https://aclanthology.org/2020.signlang-1.4/</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_measuring_2020">bib</a> | <a href="https://aclanthology.org/2020.signlang-1.4/">www</a> | <a href="https://aclanthology.org/2020.signlang-1.4.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong> &amp; Ryan Lepic. 2020. Spatial metaphors in antonym pairs across sign languages. <em>Sign Language &amp; Linguistics</em> 23(1-2). 112-141. <a href="https://doi.org/10.1075/sll.00046.bor" class="uri">https://doi.org/10.1075/sll.00046.bor</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_spatial_2020">bib</a> | <a href="https://doi.org/10.1075/sll.00046.bor">www</a> ]</p>
-<p>Gonga, Aurélia Nana Gassa, Onno Crasborn, <strong>Carl Börstell</strong> &amp; Ellen Ormel. 2020. Comparing IS and NGT Interpreting Processing Time: A case study. In Campbell McDermid, Suzanne Ehrlich &amp; Ashley Gentry (eds.), <em>Proceedings of the 2019 WASLI Conference: Honouring the Past, Treasuring the Present, Shaping the Future</em>, 74-95. Paris: WASLI. <a href="http://wasli.org/wp-content/uploads/2020/08/WASLI-2019-Conference-Proceedings_July2020.pdf#page=80" class="uri">http://wasli.org/wp-content/uploads/2020/08/WASLI-2019-Conference-Proceedings_July2020.pdf#page=80</a>.<br>
-[ <a href="misc/borstell_bib.html#gonga_comparing_2020">bib</a> | <a href="http://wasli.org/wp-content/uploads/2020/08/WASLI-2019-Conference-Proceedings_July2020.pdf#page=80">pdf</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>, Onno Crasborn &amp; Lori Whynot. 2020. Measuring Lexical Similarity across Sign Languages in Global Signbank. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Jette Kristoffersen &amp; Johanna Mesch (eds.), <em>Proceedings of the LREC2020 9th Workshop on the Representation and Processing of Sign Languages: Sign Language Resources in the Service of the Language Community, Technological Challenges and Application Perspectives</em>, 21–26. Marseille, France: European Language Resources Association (ELRA). <a href="https://aclanthology.org/2020.signlang-1.4/" class="uri">https://aclanthology.org/2020.signlang-1.4/</a>.<br>
+</p>
+<ul>
+<li><a href="https://aclanthology.org/2020.signlang-1.4/">www</a> | <a href="https://aclanthology.org/2020.signlang-1.4.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{borstell_measuring_2020,</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Crasborn, Onno and Whynot, Lori},</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Measuring Lexical Similarity across Sign Languages <span class="cf">in</span> {Global} {Signbank}},</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">21</span><span class="sc">--</span><span class="dv">26</span>},</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {Efthimiou, Eleni and Fotinea, Stavroula<span class="sc">-</span>Evita and Hanke, Thomas and Hochgesang, Julie A. and Kristoffersen, Jette and Mesch, Johanna},</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {Proceedings of the {LREC2020} <span class="dv">9</span>th Workshop on the Representation and Processing of Sign Languages<span class="sc">:</span> Sign Language Resources <span class="cf">in</span> the Service of the Language Community, Technological Challenges and Application Perspectives},</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  maintitle <span class="ot">=</span> {{<span class="dv">12</span>th International Conference on Language Resources and <span class="fu">Evaluation</span> ({LREC} <span class="dv">2020</span>)}},</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {{European Language Resources <span class="fu">Association</span> (ELRA)}},</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Marseille, France},</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  day <span class="ot">=</span> {<span class="dv">16</span>},</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> may,</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2020</span>},</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>  isbn <span class="ot">=</span> {<span class="dv">979-10-95546-54-2</span>},</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>  language <span class="ot">=</span> {english},</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>aclanthology.org<span class="sc">/</span><span class="fl">2020.</span>signlang<span class="fl">-1.4</span><span class="sc">/</span>}</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong> &amp; Ryan Lepic. 2020. Spatial metaphors in antonym pairs across sign languages. <em>Sign Language &amp; Linguistics</em> 23(1-2). 112–141. <a href="https://doi.org/10.1075/sll.00046.bor" class="uri">https://doi.org/10.1075/sll.00046.bor</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1075/sll.00046.bor">www</a> | <a href="pdfs/borstell_spatial_2020.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_spatial_2020,</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Spatial metaphors <span class="cf">in</span> antonym pairs across sign languages},</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">23</span>},</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1075</span><span class="sc">/</span>sll.<span class="fl">00046.</span>bor},</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">1</span><span class="sc">--</span><span class="dv">2</span>},</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Sign Language \<span class="sc">&amp;</span> Linguistics},</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Lepic, Ryan},</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2020</span>},</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">112</span><span class="sc">--</span><span class="dv">141</span>}</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p>Gonga, Aurélia Nana Gassa, Onno Crasborn, <strong>Carl Börstell</strong> &amp; Ellen Ormel. 2020. Comparing IS and NGT Interpreting Processing Time: A case study. In Campbell McDermid, Suzanne Ehrlich &amp; Ashley Gentry (eds.), <em>Proceedings of the 2019 WASLI Conference: Honouring the Past, Treasuring the Present, Shaping the Future</em>, 74–95. Paris: WASLI. <a href="http://wasli.org/wp-content/uploads/2020/08/WASLI-2019-Conference-Proceedings_July2020.pdf#page=80" class="uri">http://wasli.org/wp-content/uploads/2020/08/WASLI-2019-Conference-Proceedings_July2020.pdf#page=80</a>.<br>
+</p>
+<ul>
+<li><a href="http://wasli.org/wp-content/uploads/2020/08/WASLI-2019-Conference-Proceedings_July2020.pdf#page=80">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{gonga_comparing_2020,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Paris},</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Comparing {IS} and {NGT} Interpreting Processing Time<span class="sc">:</span> A case study},</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {http<span class="sc">:</span><span class="er">//</span>wasli.org<span class="sc">/</span>wp<span class="sc">-</span>content<span class="sc">/</span>uploads<span class="sc">/</span><span class="dv">2020</span><span class="sc">/</span><span class="dv">08</span><span class="sc">/</span>WASLI<span class="dv">-2019</span><span class="sc">-</span>Conference<span class="sc">-</span>Proceedings_July2020.pdf<span class="co">#page=80},</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {Proceedings of the <span class="dv">2019</span> {WASLI} Conference<span class="sc">:</span> Honouring the Past, Treasuring the Present, Shaping the Future},</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {{WASLI}},</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Gonga, Aurélia Nana Gassa and Crasborn, Onno and Börstell, Carl and Ormel, Ellen},</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {McDermid, Campbell and Ehrlich, Suzanne and Gentry, Ashley},</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">74</span><span class="sc">--</span><span class="dv">95</span>},</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2020</span>}</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-6" class="level3">
 <h3 class="anchored" data-anchor-id="section-6">2019</h3>
-<p><strong>Börstell, Carl</strong>. 2019. Differential object marking in sign languages. <em>Glossa: a journal of general linguistics</em> 4(1): 3. <a href="https://doi.org/10.5334/gjgl.780" class="uri">https://doi.org/10.5334/gjgl.780</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_differential_2019">bib</a> | <a href="https://doi.org/10.5334/gjgl.780">www</a> ]</p>
-<p><strong>Börstell, Carl</strong>, Tommi Jantunen, Vadim Kimmelman, Vanja de Lint, Johanna Mesch &amp; Marloes Oomen. 2019. Transitivity prominence within and across modalities. <em>Open Linguistics</em> 5. 666-689. <a href="https://doi.org/10.1515/opli-2019-0037" class="uri">https://doi.org/10.1515/opli-2019-0037</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_transitivity_2019">bib</a> | <a href="https://doi.org/10.1515/opli-2019-0037">www</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2019. Differential object marking in sign languages. <em>Glossa: a journal of general linguistics</em> 4(1). 3. <a href="https://doi.org/10.5334/gjgl.780" class="uri">https://doi.org/10.5334/gjgl.780</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.5334/gjgl.780">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_differential_2019,</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Glossa<span class="sc">:</span> a journal of general linguistics},</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Differential object marking <span class="cf">in</span> sign languages},</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2019</span>},</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">4</span>},</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">1</span>},</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">3</span>},</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.5334</span><span class="sc">/</span>gjgl<span class="fl">.780</span>}</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>, Tommi Jantunen, Vadim Kimmelman, Vanja de Lint, Johanna Mesch &amp; Marloes Oomen. 2019. Transitivity prominence within and across modalities. <em>Open Linguistics</em> 5. 666–689. <a href="https://doi.org/10.1515/opli-2019-0037" class="uri">https://doi.org/10.1515/opli-2019-0037</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1515/opli-2019-0037">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_transitivity_2019,</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Jantunen, Tommi and Kimmelman, Vadim and {de Lint}, Vanja and Mesch, Johanna and Oomen, Marloes},</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Transitivity prominence within and across modalities},</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2019</span>},</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Open Linguistics},</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">5</span>},</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">666</span><span class="sc">--</span><span class="dv">689</span>},</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1515</span><span class="sc">/</span>opli<span class="dv">-2019-0037</span>}</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-7" class="level3">
 <h3 class="anchored" data-anchor-id="section-7">2018</h3>
-<p>Kankkonen, Nikolaus Riemer, Thomas Björkstrand, Johanna Mesch &amp; <strong>Carl Börstell</strong>. 2018. Crowdsourcing for the Swedish Sign Language Dictionary. In Mayumi Bono, Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Jette Kristoffersen, Johanna Mesch &amp; Yutaka Osugi (eds.), <em>Proceedings of the LREC2018 8th Workshop on the Representation and Processing of Sign Languages: Involving the Language Community</em>, 171-176. Miyazaki, Japan: European Language Resources Association (ELRA). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/18022.html" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/18022.html</a>.<br>
-[ <a href="misc/borstell_bib.html#kankkonen_crowdsourcing_2018">bib</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/18022.html">www</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/18022.pdf">pdf</a> ]</p>
-<p>Östling, Robert, <strong>Carl Börstell</strong> &amp; Servane Courtaux. 2018. Visual Iconicity across Sign Languages: Large-Scale Automated Video Analysis of Iconic Articulators and Locations. <em>Frontiers in Psychology</em> 9. 725. <a href="https://doi.org/10.3389/fpsyg.2018.00725" class="uri">https://doi.org/10.3389/fpsyg.2018.00725</a>.<br>
-[ <a href="misc/borstell_bib.html#ostling_visual_2018">bib</a> | <a href="https://doi.org/10.3389/fpsyg.2018.00725">www</a> ]</p>
+<ul>
+<li><p>Kankkonen, Nikolaus Riemer, Thomas Björkstrand, Johanna Mesch &amp; <strong>Carl Börstell</strong>. 2018. Crowdsourcing for the Swedish Sign Language Dictionary. In Mayumi Bono, Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Jette Kristoffersen, Johanna Mesch &amp; Yutaka Osugi (eds.), <em>Proceedings of the LREC2018 8th Workshop on the Representation and Processing of Sign Languages: Involving the Language Community</em>, 171–176. Miyazaki, Japan: European Language Resources Association (ELRA). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/18022.html" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/18022.html</a>.<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/18022.html">www</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/18022.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{kankkonen_crowdsourcing_2018,</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Kankkonen, Nikolaus Riemer and Björkstrand, Thomas and Mesch, Johanna and Börstell, Carl},</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Crowdsourcing <span class="cf">for</span> the {Swedish Sign Language} Dictionary},</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">171</span><span class="sc">--</span><span class="dv">176</span>},</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {Bono, Mayumi and Efthimiou, Eleni and Fotinea, Stavroula<span class="sc">-</span>Evita and Hanke, Thomas and Hochgesang, Julie A. and Kristoffersen, Jette and Mesch, Johanna and Osugi, Yutaka},</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {Proceedings of the {LREC2018} <span class="dv">8</span>th Workshop on the Representation and Processing of Sign Languages<span class="sc">:</span> Involving the Language Community},</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  maintitle <span class="ot">=</span> {{<span class="dv">11</span>th International Conference on Language Resources and <span class="fu">Evaluation</span> (LREC <span class="dv">2018</span>)}},</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {{European Language Resources <span class="fu">Association</span> (ELRA)}},</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Miyazaki, Japan},</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>  day <span class="ot">=</span> {<span class="dv">12</span>},</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> may,</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2018</span>},</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  isbn <span class="ot">=</span> {<span class="dv">979-10-95546-01-6</span>},</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  language <span class="ot">=</span> {english},</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>www.sign<span class="sc">-</span>lang.uni<span class="sc">-</span>hamburg.de<span class="sc">/</span>lrec<span class="sc">/</span>pub<span class="sc">/</span><span class="fl">18022.</span>html}</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p>Östling, Robert, <strong>Carl Börstell</strong> &amp; Servane Courtaux. 2018. Visual Iconicity across Sign Languages: Large-Scale Automated Video Analysis of Iconic Articulators and Locations. <em>Frontiers in Psychology</em> 9. 725. <a href="https://doi.org/10.3389/fpsyg.2018.00725" class="uri">https://doi.org/10.3389/fpsyg.2018.00725</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.3389/fpsyg.2018.00725">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{ostling_visual_2018,</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Östling, Robert and Börstell, Carl and Courtaux, Servane},</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Frontiers <span class="cf">in</span> Psychology},</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Visual Iconicity across Sign Languages<span class="sc">:</span> Large<span class="sc">-</span>Scale Automated Video Analysis of Iconic Articulators and Locations},</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2018</span>},</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">9</span>},</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">725</span>},</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.3389</span><span class="sc">/</span>fpsyg.<span class="fl">2018.00725</span>}</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-8" class="level3">
 <h3 class="anchored" data-anchor-id="section-8">2017</h3>
-<p><strong>Börstell, Carl</strong>. 2017. Types and trends of name signs in the Swedish Sign Language community. <em>SKY Journal of Linguistics</em> 30(2017). 7-34. <a href="https://journal.fi/finjol/article/view/153031" class="uri">https://journal.fi/finjol/article/view/153031</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_types_2017">bib</a> | <a href="https://journal.fi/finjol/article/view/153031">www</a> | <a href="https://journal.fi/finjol/article/view/153031/98555">pdf</a> ] *<em>Note:</em> Journal has changed its name since publication.</p>
-<p><strong>Börstell, Carl</strong>. 2017. Object marking in the signed modality: Verbal and nominal strategies in Swedish Sign Language and other sign languages. <em>Sign Language &amp; Linguistics</em> 20(2). 279-287. <a href="https://doi.org/10.1075/sll.00005.bor" class="uri">https://doi.org/10.1075/sll.00005.bor</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_abstract_2017">bib</a> | <a href="https://doi.org/10.1075/sll.00005.bor">www</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2017. <em>Object marking in the signed modality: Verbal and nominal strategies in Swedish Sign Language and other sign languages</em>. Stockholm University PhD Thesis. ISBN: 978-91-7649-747-0 <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-141669" class="uri">https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-141669</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_object_2017">bib</a> | <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-141669">www</a> ]</p>
-<p><strong>Börstell, Carl</strong> &amp; Robert Östling. 2017. Iconic Locations in Swedish Sign Language: Mapping Form to Meaning with Lexical Databases. I<em>n Proceedings of the 21st Nordic Conference on Computational Linguistics</em>, 221-225. Gothenburg, Sweden: Association for Computational Linguistics. <a href="https://aclanthology.org/W17-0226" class="uri">https://aclanthology.org/W17-0226</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_iconic_2017">bib</a> | <a href="https://aclanthology.org/W17-0226">www</a> | <a href="https://aclanthology.org/W17-0226.pdf">pdf</a> ]</p>
-<p>Meir, Irit, Mark Aronoff, <strong>Carl Börstell</strong>, So-One Hwang, Deniz Ilkbasaran, Itamar Kastner, Ryan Lepic, Adi Lifshitz Ben-Basat, Carol Padden &amp; Wendy Sandler. 2017. The effect of being human and the basis of grammatical word order: Insights from novel communication systems and young sign languages. <em>Cognition</em> 158. 189-207. <a href="https://doi.org/10.1016/j.cognition.2016.10.011" class="uri">https://doi.org/10.1016/j.cognition.2016.10.011</a>.<br>
-[ <a href="misc/borstell_bib.html#meir_effect_2017">bib</a> | <a href="https://doi.org/10.1016/j.cognition.2016.10.011">www</a> ]</p>
-<p>Östling, Robert, <strong>Carl Börstell</strong>, Moa Gärdenfors &amp; Mats Wirén. 2017. Universal Dependencies for Swedish Sign Language. In <em>Proceedings of the 21st Nordic Conference on Computational Linguistics</em>, 303-308. Gothenburg, Sweden: Association for Computational Linguistics. <a href="https://aclanthology.org/W17-0243" class="uri">https://aclanthology.org/W17-0243</a>.<br>
-[ <a href="misc/borstell_bib.html#ostling_universal_2017">bib</a> | <a href="https://aclanthology.org/W17-0243">www</a> | <a href="https://aclanthology.org/W17-0243.pdf">pdf</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2017. Types and trends of name signs in the Swedish Sign Language community. <em>SKY Journal of Linguistics</em> 30(2017). 7–34. <a href="https://journal.fi/finjol/article/view/153031" class="uri">https://journal.fi/finjol/article/view/153031</a>.<br>
+</p>
+<ul>
+<li><a href="https://journal.fi/finjol/article/view/153031">www</a> | <a href="https://journal.fi/finjol/article/view/153031/98555">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_types_2017,</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {{SKY Journal of Linguistics}},</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {{Types and trends of name signs <span class="cf">in</span> the Swedish Sign Language community}},</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2017</span>},</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">30</span>},</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">2017</span>},</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">7</span><span class="sc">--</span><span class="dv">34</span>},</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>journal.fi<span class="sc">/</span>finjol<span class="sc">/</span>article<span class="sc">/</span>view<span class="sc">/</span><span class="dv">153031</span>}</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The journal has changed its name since the time of publication.</p>
+</div>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2017. Object marking in the signed modality: Verbal and nominal strategies in Swedish Sign Language and other sign languages. <em>Sign Language &amp; Linguistics</em> 20(2). 279–287. <a href="https://doi.org/10.1075/sll.00005.bor" class="uri">https://doi.org/10.1075/sll.00005.bor</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1075/sll.00005.bor">www</a></li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This is a short summary of the full-length dissertation with the same name, listed below.</p>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_abstract_2017,</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    title <span class="ot">=</span> {Object marking <span class="cf">in</span> the signed modality<span class="sc">:</span> {Verbal} and nominal strategies <span class="cf">in</span> {Swedish} {Sign} {Language} and other sign languages},</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    volume <span class="ot">=</span> {<span class="dv">20</span>},</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    doi <span class="ot">=</span> {<span class="fl">10.1075</span><span class="sc">/</span>sll.<span class="fl">00005.</span>bor},</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    number <span class="ot">=</span> {<span class="dv">2</span>},</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    journal <span class="ot">=</span> {Sign Language {\<span class="sc">&amp;</span>} Linguistics},</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>    author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2017</span>},</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>    pages <span class="ot">=</span> {<span class="dv">279</span><span class="sc">--</span><span class="dv">287</span>},</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>    annote <span class="ot">=</span> {[Dissertation abstract]},</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2017. <em>Object marking in the signed modality: Verbal and nominal strategies in Swedish Sign Language and other sign languages</em>. Stockholm University PhD dissertation. ISBN: 978-91-7649-747-0. <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-141669" class="uri">https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-141669</a>.<br>
+</p>
+<ul>
+<li><a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-141669">www</a> | <a href="https://su.diva-portal.org/smash/get/diva2:1088175/FULLTEXT01.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>phdthesis{borstell_object_2017,</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  type <span class="ot">=</span> {{PhD} dissertation},</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  school <span class="ot">=</span> {Stockholm University},</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {{Object marking <span class="cf">in</span> the signed modality<span class="sc">:</span> Verbal and nominal strategies <span class="cf">in</span> Swedish Sign Language and other sign languages}},</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2017</span>},</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  isbn <span class="ot">=</span> {<span class="dv">978-91-7649-746-3</span>}</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong> &amp; Robert Östling. 2017. Iconic Locations in Swedish Sign Language: Mapping Form to Meaning with Lexical Databases. I<em>n Proceedings of the 21st Nordic Conference on Computational Linguistics</em>, 221–225. Gothenburg, Sweden: Association for Computational Linguistics. <a href="https://aclanthology.org/W17-0226" class="uri">https://aclanthology.org/W17-0226</a>.<br>
+</p>
+<ul>
+<li><a href="https://aclanthology.org/W17-0226">www</a> | <a href="https://aclanthology.org/W17-0226.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{borstell_iconic_2017,</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    address <span class="ot">=</span> {Gothenburg, Sweden},</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    title <span class="ot">=</span> {Iconic Locations <span class="cf">in</span> {Swedish Sign Language}<span class="sc">:</span> Mapping Form to Meaning with Lexical Databases},</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>aclanthology.org<span class="sc">/</span>W17<span class="dv">-0226</span><span class="sc">/</span>},</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    booktitle <span class="ot">=</span> {Proceedings of the <span class="dv">21</span>st {Nordic} {Conference} on {Computational} {Linguistics}},</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    publisher <span class="ot">=</span> {Association <span class="cf">for</span> Computational Linguistics},</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    author <span class="ot">=</span> {Börstell, Carl and Östling, Robert},</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    editor <span class="ot">=</span> {Tiedemann, Jörg and Tahmasebi, Nina},</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>    month <span class="ot">=</span> may,</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2017</span>},</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    pages <span class="ot">=</span> {<span class="dv">221</span><span class="sc">--</span><span class="dv">225</span>},</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p>Meir, Irit, Mark Aronoff, <strong>Carl Börstell</strong>, So-One Hwang, Deniz Ilkbasaran, Itamar Kastner, Ryan Lepic, Adi Lifshitz Ben-Basat, Carol Padden &amp; Wendy Sandler. 2017. The effect of being human and the basis of grammatical word order: Insights from novel communication systems and young sign languages. <em>Cognition</em> 158. 189–207. <a href="https://doi.org/10.1016/j.cognition.2016.10.011" class="uri">https://doi.org/10.1016/j.cognition.2016.10.011</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1016/j.cognition.2016.10.011">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{meir_effect_2017,</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Meir, Irit and Aronoff, Mark and B{\<span class="st">"o}rstell, Carl and Hwang, So-One and Ilkbasaran, Deniz and Kastner, Itamar and Lepic, Ryan and {Lifshitz Ben-Basat}, Adi and Padden, Carol and Sandler, Wendy},</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="st">  doi = {10.1016/j.cognition.2016.10.011},</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="st">  journal = {Cognition},</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="st">  month = {jan},</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="st">  pages = {189--207},</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="st">  title = {The effect of being human and the basis of grammatical word order: Insights from novel communication systems and young sign languages},</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="st">  volume = {158},</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="st">  year = {2017}</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="st">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p>Östling, Robert, <strong>Carl Börstell</strong>, Moa Gärdenfors &amp; Mats Wirén. 2017. Universal Dependencies for Swedish Sign Language. In <em>Proceedings of the 21st Nordic Conference on Computational Linguistics</em>, 303–308. Gothenburg, Sweden: Association for Computational Linguistics. <a href="https://aclanthology.org/W17-0243" class="uri">https://aclanthology.org/W17-0243</a>.<br>
+</p>
+<ul>
+<li><a href="https://aclanthology.org/W17-0243">www</a> | <a href="https://aclanthology.org/W17-0243.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{ostling_universal_2017,</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {{Universal Dependencies <span class="cf">for</span> Swedish Sign Language}},</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Östling, Robert  and Börstell, Carl  and Gärdenfors, Moa  and Wirén, Mats},</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {{Proceedings of the <span class="dv">21</span>st Nordic Conference on Computational Linguistics}},</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> may,</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2017</span>},</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Gothenburg, Sweden},</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {Association <span class="cf">for</span> Computational Linguistics},</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>aclanthology.org<span class="sc">/</span>W17<span class="dv">-0243</span>},</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">303</span><span class="sc">--</span><span class="dv">308</span>}</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-9" class="level3">
 <h3 class="anchored" data-anchor-id="section-9">2016</h3>
-<p>Bjerva, Johannes &amp; <strong>Carl Börstell</strong>. 2016. Morphological Complexity Influences Verb–Object Order in Swedish Sign Language. In <em>Proceedings of the Workshop on Computational Linguistics for Linguistic Complexity (CL4LC)</em>, 137-141. Osaka, Japan: The COLING 2016 Organizing Committee. <a href="https://aclanthology.org/W16-4116" class="uri">https://aclanthology.org/W16-4116</a>.<br>
-[ <a href="misc/borstell_bib.html#bjerva_morphological_2016">bib</a> | <a href="https://aclanthology.org/W16-4116">www</a> | <a href="https://aclanthology.org/W16-4116.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2016. Pfau, Roland Markus Steinbach &amp; Annika Herrmann (eds.), A matter of complexity: Subordination in sign languages. (Sign Language and Deaf Communities 6.). <em>Nordic Journal of Linguistics</em> 39(3). 311-317. <a href="https://doi.org/10.1017/S0332586516000135" class="uri">https://doi.org/10.1017/S0332586516000135</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_review_2016">bib</a> | <a href="https://doi.org/10.1017/S0332586516000135">www</a> ]</p>
-<p><strong>Börstell, Carl</strong>, Thomas Hörberg &amp; Robert Östling. 2016. Distribution and duration of signs and parts of speech in Swedish Sign Language. <em>Sign Language &amp; Linguistics</em> 19(2). 143-196. <a href="https://doi.org/10.1075/sll.19.2.01bor" class="uri">https://doi.org/10.1075/sll.19.2.01bor</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_distribution_2016">bib</a> | <a href="https://doi.org/10.1075/sll.19.2.01bor">www</a> | <a href="pdfs/borstell_horberg_ostling2016.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>, Ryan Lepic &amp; Gal Belsitzman. 2016. Articulatory plurality is a property of lexical plurals in sign language. In <em>Lexical plurals and beyond. Special issue of Lingvisticae Investigationes</em>, vol.&nbsp;39(2), 391-407. <a href="https://doi.org/10.1075/li.39.2.10bor" class="uri">https://doi.org/10.1075/li.39.2.10bor</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_articulatory_2016">bib</a> | <a href="https://doi.org/10.1075/li.39.2.10bor">www</a> | <a href="pdfs/borstell_lepic_belsitzman2016.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong> &amp; Robert Östling. 2016. Visualizing Lects in a Sign Language Corpus: Mining Lexical Variation Data in Lects of Swedish Sign Language. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Jette Kristoffersen &amp; Johanna Mesch (eds.), <em>Proceedings of the LREC2016 7th Workshop on the Representation and Processing of Sign Languages: Corpus Mining</em>, 13-18. Portorož, Slovenia: European Language Resources Association (ELRA). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16004.html" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/16004.html</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_visualizing_2016">bib</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16004.html">www</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16004.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>, Mats Wirén, Johanna Mesch &amp; Moa Gärdenfors. 2016. Towards an Annotation of Syntactic Structure in the Swedish Sign Language Corpus. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Jette Kristoffersen &amp; Johanna Mesch (eds.), <em>Proceedings of the LREC2016 7th Workshop on the Representation and Processing of Sign Languages: Corpus Mining</em>, 19-24. Portorož, Slovenia: European Language Resources Association (ELRA). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16025.html" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/16025.html</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_towards_2016">bib</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16025.html">www</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16025.pdf">pdf</a> ]</p>
-<p>Lepic, Ryan, <strong>Carl Börstell</strong>, Gal Belsitzman &amp; Wendy Sandler. 2016. Taking meaning in hand: Iconic motivations for two-handed signs. <em>Sign Language &amp; Linguistics</em> 19(1). 37-81. <a href="https://doi.org/10.1075/sll.19.1.02lep" class="uri">https://doi.org/10.1075/sll.19.1.02lep</a>.<br>
-[ <a href="misc/borstell_bib.html#lepic_taking_2016">bib</a> | <a href="https://doi.org/10.1075/sll.19.1.02lep">www</a> | <a href="pdfs/lepic_et_al2016.pdf">pdf</a> ]</p>
+<ul>
+<li><p>Bjerva, Johannes &amp; <strong>Carl Börstell</strong>. 2016. Morphological Complexity Influences Verb–Object Order in Swedish Sign Language. In <em>Proceedings of the Workshop on Computational Linguistics for Linguistic Complexity (CL4LC)</em>, 137–141. Osaka, Japan: The COLING 2016 Organizing Committee. <a href="https://aclanthology.org/W16-4116" class="uri">https://aclanthology.org/W16-4116</a>.<br>
+</p>
+<ul>
+<li><a href="https://aclanthology.org/W16-4116">www</a> | <a href="https://aclanthology.org/W16-4116.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{bjerva_morphological_2016,</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    address <span class="ot">=</span> {Osaka, Japan},</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    title <span class="ot">=</span> {Morphological Complexity Influences Verb<span class="sc">-</span>Object Order <span class="cf">in</span> {Swedish Sign Language}},</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>aclanthology.org<span class="sc">/</span>W16<span class="dv">-4116</span><span class="sc">/</span>},</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    booktitle <span class="ot">=</span> {Proceedings of the {Workshop} on {Computational} {Linguistics} <span class="cf">for</span> {Linguistic} {Complexity} ({CL4LC})},</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>    publisher <span class="ot">=</span> {The COLING <span class="dv">2016</span> Organizing Committee},</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>    author <span class="ot">=</span> {Bjerva, Johannes and Börstell, Carl},</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>    editor <span class="ot">=</span> {Brunato, Dominique and Dell<span class="st">'Orletta, Felice and Venturi, Giulia and François, Thomas and Blache, Philippe},</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="st">    month = dec,</span></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a><span class="st">    year = {2016},</span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a><span class="st">    pages = {137--141},</span></span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a><span class="st">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>. 2016. Pfau, Roland Markus Steinbach &amp; Annika Herrmann (eds.), A matter of complexity: Subordination in sign languages. (Sign Language and Deaf Communities 6.). <em>Nordic Journal of Linguistics</em> 39(3). 311–317. <a href="https://doi.org/10.1017/S0332586516000135" class="uri">https://doi.org/10.1017/S0332586516000135</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1017/S0332586516000135">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_review_2016,</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Pfau, Roland  Markus Steinbach {\<span class="sc">&amp;</span>} Annika <span class="fu">Herrmann</span> (eds.), A matter of complexity<span class="sc">:</span> Subordination <span class="cf">in</span> sign <span class="fu">languages.</span> (Sign Language and Deaf Communities <span class="dv">6</span>)}, </span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">39</span>}, </span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1017</span><span class="sc">/</span>S0332586516000135}, </span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">3</span>}, </span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Nordic Journal of Linguistics}, </span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl}, </span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2016</span>}, </span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">311</span><span class="sc">--</span><span class="dv">317</span>}</span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>, Thomas Hörberg &amp; Robert Östling. 2016. Distribution and duration of signs and parts of speech in Swedish Sign Language. <em>Sign Language &amp; Linguistics</em> 19(2). 143–196. <a href="https://doi.org/10.1075/sll.19.2.01bor" class="uri">https://doi.org/10.1075/sll.19.2.01bor</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1075/sll.19.2.01bor">www</a> | <a href="pdfs/borstell_distribution_2016.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_distribution_2016,</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Hörberg, Thomas and Östling, Robert},</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1075</span><span class="sc">/</span>sll.<span class="dv">19</span>.<span class="fl">2.01</span>bor},</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Sign Language {\<span class="sc">&amp;</span>} Linguistics},</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">2</span>},</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">143</span><span class="sc">--</span><span class="dv">196</span>},</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Distribution and duration of signs and parts of speech <span class="cf">in</span> {Swedish Sign Language}},</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">19</span>},</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2016</span>}</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>, Ryan Lepic &amp; Gal Belsitzman. 2016. Articulatory plurality is a property of lexical plurals in sign language. <em>Lingvisticæ Investigationes</em> 39(2). 391–407. <a href="https://doi.org/10.1075/li.39.2.10bor" class="uri">https://doi.org/10.1075/li.39.2.10bor</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1075/li.39.2.10bor">www</a> | <a href="pdfs/borstell_articulatory_2016.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_articulatory_2016,</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    title <span class="ot">=</span> {Articulatory plurality is a property of lexical plurals <span class="cf">in</span> sign language},</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    volume <span class="ot">=</span> {<span class="dv">39</span>},</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    doi <span class="ot">=</span> {<span class="fl">10.1075</span><span class="sc">/</span>li.<span class="dv">39</span>.<span class="fl">2.10</span>bor},</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    number <span class="ot">=</span> {<span class="dv">2</span>},</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    journal <span class="ot">=</span> {Lingvisticæ Investigationes},</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>    author <span class="ot">=</span> {Börstell, Carl and Lepic, Ryan and Belsitzman, Gal},</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2016</span>},</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>    pages <span class="ot">=</span> {<span class="dv">391</span><span class="sc">--</span><span class="dv">407</span>},</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong> &amp; Robert Östling. 2016. Visualizing Lects in a Sign Language Corpus: Mining Lexical Variation Data in Lects of Swedish Sign Language. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Jette Kristoffersen &amp; Johanna Mesch (eds.), <em>Proceedings of the LREC2016 7th Workshop on the Representation and Processing of Sign Languages: Corpus Mining</em>, 13–18. Portorož, Slovenia: European Language Resources Association (ELRA). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16004.html" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/16004.html</a>.<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16004.html">www</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16004.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{borstell_visualizing_2016,</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Östling, Robert},</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Visualizing Lects <span class="cf">in</span> a Sign Language Corpus<span class="sc">:</span> Mining Lexical Variation Data <span class="cf">in</span> Lects of {Swedish Sign Language}},</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">13</span><span class="sc">--</span><span class="dv">18</span>},</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {Efthimiou, Eleni and Fotinea, Stavroula<span class="sc">-</span>Evita and Hanke, Thomas and Hochgesang, Julie A. and Kristoffersen, Jette and Mesch, Johanna},</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {{Proceedings of the {LREC2016} <span class="dv">7</span>th Workshop on the Representation and Processing of Sign Languages<span class="sc">:</span> Corpus Mining}},</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>  maintitle <span class="ot">=</span> {{<span class="dv">10</span>th International Conference on Language Resources and <span class="fu">Evaluation</span> ({LREC} <span class="dv">2016</span>)}},</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {{European Language Resources <span class="fu">Association</span> (ELRA)}},</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Portorož, Slovenia},</span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>  day <span class="ot">=</span> {<span class="dv">28</span>},</span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> may,</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2016</span>},</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>  language <span class="ot">=</span> {english},</span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>www.sign<span class="sc">-</span>lang.uni<span class="sc">-</span>hamburg.de<span class="sc">/</span>lrec<span class="sc">/</span>pub<span class="sc">/</span><span class="fl">16004.</span>html}</span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>, Mats Wirén, Johanna Mesch &amp; Moa Gärdenfors. 2016. Towards an Annotation of Syntactic Structure in the Swedish Sign Language Corpus. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Jette Kristoffersen &amp; Johanna Mesch (eds.), <em>Proceedings of the LREC2016 7th Workshop on the Representation and Processing of Sign Languages: Corpus Mining</em>, 19–24. Portorož, Slovenia: European Language Resources Association (ELRA). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16025.html" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/16025.html</a>.<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16025.html">www</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16025.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{borstell_towards_2016,</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Wirén, Mats and Mesch, Johanna and Gärdenfors, Moa},</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Towards an Annotation of Syntactic Structure <span class="cf">in</span> the {Swedish Sign Language} Corpus},</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">19</span><span class="sc">--</span><span class="dv">24</span>},</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {Efthimiou, Eleni and Fotinea, Stavroula<span class="sc">-</span>Evita and Hanke, Thomas and Hochgesang, Julie A. and Kristoffersen, Jette and Mesch, Johanna},</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {{Proceedings of the {LREC2016} <span class="dv">7</span>th Workshop on the Representation and Processing of Sign Languages<span class="sc">:</span> Corpus Mining}},</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>  maintitle <span class="ot">=</span> {<span class="dv">10</span>th International Conference on Language Resources and <span class="fu">Evaluation</span> ({LREC} <span class="dv">2016</span>)},</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {{European Language Resources <span class="fu">Association</span> (ELRA)}},</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Portorož, Slovenia},</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>  day <span class="ot">=</span> {<span class="dv">28</span>},</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> may,</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2016</span>},</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>  language <span class="ot">=</span> {english},</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>www.sign<span class="sc">-</span>lang.uni<span class="sc">-</span>hamburg.de<span class="sc">/</span>lrec<span class="sc">/</span>pub<span class="sc">/</span><span class="fl">16025.</span>html}</span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p>Lepic, Ryan, <strong>Carl Börstell</strong>, Gal Belsitzman &amp; Wendy Sandler. 2016. Taking meaning in hand: Iconic motivations for two-handed signs. <em>Sign Language &amp; Linguistics</em> 19(1). 37–81. <a href="https://doi.org/10.1075/sll.19.1.02lep" class="uri">https://doi.org/10.1075/sll.19.1.02lep</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1075/sll.19.1.02lep">www</a> | <a href="pdfs/lepic_taking_2016.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{lepic_taking_2016,</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Lepic, Ryan and Börstell, Carl and Belsitzman, Gal and Sandler, Wendy},</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1075</span><span class="sc">/</span>sll.<span class="dv">19</span>.<span class="fl">1.02</span>lep},</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Sign Language {\<span class="sc">&amp;</span>} Linguistics},</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">1</span>},</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">37</span><span class="sc">--</span><span class="dv">81</span>},</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Taking meaning <span class="cf">in</span> hand<span class="sc">:</span> Iconic motivations <span class="cf">for</span> two<span class="sc">-</span>handed signs},</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">19</span>},</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2016</span>}</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-10" class="level3">
 <h3 class="anchored" data-anchor-id="section-10">2015</h3>
-<p>Östling, Robert, <strong>Carl Börstell</strong> &amp; Lars Wallin. 2015. Enriching the Swedish Sign Language Corpus with Part of Speech Tags Using Joint Bayesian Word Alignment and Annotation Transfer. In <em>Proceedings of the 20th Nordic Conference of Computational Linguistics (NoDaLiDa 2015)</em>, 263-268. Vilnius, Lithuania: Linköping University Electronic Press, Sweden. <a href="https://aclanthology.org/W15-1834" class="uri">https://aclanthology.org/W15-1834</a>.<br>
-[ <a href="misc/borstell_bib.html#ostling_enriching_2015">bib</a> | <a href="https://aclanthology.org/W15-1834">www</a> | <a href="https://aclanthology.org/W15-1834.pdf">pdf</a> ]</p>
+<ul>
+<li><p>Östling, Robert, <strong>Carl Börstell</strong> &amp; Lars Wallin. 2015. Enriching the Swedish Sign Language Corpus with Part of Speech Tags Using Joint Bayesian Word Alignment and Annotation Transfer. In <em>Proceedings of the 20th Nordic Conference of Computational Linguistics (NoDaLiDa 2015)</em>, 263–268. Vilnius, Lithuania: Linköping University Electronic Press, Sweden. <a href="https://aclanthology.org/W15-1834" class="uri">https://aclanthology.org/W15-1834</a>.<br>
+</p>
+<ul>
+<li><a href="https://aclanthology.org/W15-1834">www</a> | <a href="https://aclanthology.org/W15-1834.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{ostling_enriching_2015,</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Enriching the {Swedish Sign Language} Corpus with Part of Speech Tags Using Joint {Bayesian} Word Alignment and Annotation Transfer},</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Östling, Robert  and Börstell, Carl  and Wallin, Lars},</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {{Proceedings of the <span class="dv">20</span>th Nordic Conference of Computational <span class="fu">Linguistics</span> (NoDaLiDa <span class="dv">2015</span>)}},</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> may,</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2015</span>},</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Vilnius, Lithuania},</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {Linköping University Electronic Press, Sweden},</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>aclanthology.org<span class="sc">/</span>W15<span class="dv">-1834</span>},</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">263</span><span class="sc">--</span><span class="dv">268</span>},</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-11" class="level3">
 <h3 class="anchored" data-anchor-id="section-11">2014</h3>
-<p><strong>Börstell, Carl</strong> &amp; Ryan Lepic. 2014. Commentary on Kita, van Gijn &amp; van der Hulst (1998). <em>Sign Language &amp; Linguistics</em> 17(2). 241-250. <a href="https://doi.org/10.1075/sll.17.2.06bor" class="uri">https://doi.org/10.1075/sll.17.2.06bor</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_commentary_2014">bib</a> | <a href="https://doi.org/10.1075/sll.17.2.06bor">www</a> ]</p>
-<p><strong>Börstell, Carl</strong>, Johanna Mesch &amp; Lars Wallin. 2014. Segmenting the Swedish Sign Language corpus: On the possibilities of using visual cues as a basis for syntactic segmentation. In Onno Crasborn, Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Jette Kristoffersen &amp; Johanna Mesch (eds.), <em>Proceedings of the LREC2014 6th Workshop on the Representation and Processing of Sign Languages: Beyond the Manual Channel</em>, 7-10. Reykjavik, Iceland: European Language Resources Association (ELRA). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/14023.html" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/14023.html</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_segmenting_2014">bib</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/14023.html">www</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/14023.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>, Wendy Sandler &amp; Mark Aronoff. 2014. Sign Language Linguistics. In Mark Aronoff (ed.), <em>Oxford Bibliographies Online: Linguistics</em>. Oxford University Press. <a href="https://doi.org/10.1093/OBO/9780199772810-0038" class="uri">https://doi.org/10.1093/OBO/9780199772810-0038</a>.<br>
-[ <a href="misc/borstell_bib.html#borstell_sign_2014">bib</a> | <a href="https://doi.org/10.1093/OBO/9780199772810-0038">www</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong> &amp; Ryan Lepic. 2014. Commentary on Kita, van Gijn &amp; van der Hulst (1998). <em>Sign Language &amp; Linguistics</em> 17(2). 241–250. <a href="https://doi.org/10.1075/sll.17.2.06bor" class="uri">https://doi.org/10.1075/sll.17.2.06bor</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1075/sll.17.2.06bor">www</a> | <a href="pdfs/borstell_commentary_2014.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>article{borstell_commentary_2014,</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Lepic, Ryan},</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  journal <span class="ot">=</span> {Sign Language {\<span class="sc">&amp;</span>} Linguistics},</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  number <span class="ot">=</span> {<span class="dv">2</span>},</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">241</span><span class="sc">--</span><span class="dv">250</span>},</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {{Commentary on Kita, van Gijn {\<span class="sc">&amp;</span>} van der <span class="fu">Hulst</span> (<span class="dv">1998</span>)}},</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>  volume <span class="ot">=</span> {<span class="dv">17</span>},</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2014</span>},</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1075</span><span class="sc">/</span>sll.<span class="dv">17</span>.<span class="fl">2.06</span>bor}</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>, Johanna Mesch &amp; Lars Wallin. 2014. Segmenting the Swedish Sign Language corpus: On the possibilities of using visual cues as a basis for syntactic segmentation. In Onno Crasborn, Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Jette Kristoffersen &amp; Johanna Mesch (eds.), <em>Proceedings of the LREC2014 6th Workshop on the Representation and Processing of Sign Languages: Beyond the Manual Channel</em>, 7–10. Reykjavik, Iceland: European Language Resources Association (ELRA). <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/14023.html" class="uri">https://www.sign-lang.uni-hamburg.de/lrec/pub/14023.html</a>.<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/14023.html">www</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/14023.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>inproceedings{borstell_segmenting_2014,</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Mesch, Johanna and Wallin, Lars},</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Segmenting the {Swedish} {Sign} {Language} corpus<span class="sc">:</span> On the possibilities of using visual cues as a basis <span class="cf">for</span> syntactic segmentation},</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  pages <span class="ot">=</span> {<span class="dv">7</span><span class="sc">--</span><span class="dv">10</span>},</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {Crasborn, Onno and Efthimiou, Eleni and Fotinea, Stavroula<span class="sc">-</span>Evita and Hanke, Thomas and Kristoffersen, Jette and Mesch, Johanna},</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {{Proceedings of the {LREC2014} <span class="dv">6</span>th Workshop on the Representation and Processing of Sign Languages<span class="sc">:</span> Beyond the Manual Channel}},</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>  maintitle <span class="ot">=</span> {{<span class="dv">9</span>th International Conference on Language Resources and <span class="fu">Evaluation</span> ({LREC} <span class="dv">2014</span>)}},</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {{European Language Resources <span class="fu">Association</span> (ELRA)}},</span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>  address <span class="ot">=</span> {Reykjavik, Iceland},</span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>  day <span class="ot">=</span> {<span class="dv">31</span>},</span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>  month <span class="ot">=</span> may,</span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2014</span>},</span>
+<span id="cb44-13"><a href="#cb44-13" aria-hidden="true" tabindex="-1"></a>  language <span class="ot">=</span> {english},</span>
+<span id="cb44-14"><a href="#cb44-14" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>www.sign<span class="sc">-</span>lang.uni<span class="sc">-</span>hamburg.de<span class="sc">/</span>lrec<span class="sc">/</span>pub<span class="sc">/</span><span class="fl">14023.</span>html}</span>
+<span id="cb44-15"><a href="#cb44-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+<li><p><strong>Börstell, Carl</strong>, Wendy Sandler &amp; Mark Aronoff. 2014. Sign Language Linguistics. In Mark Aronoff (ed.), <em>Oxford Bibliographies Online: Linguistics</em>. Oxford University Press. <a href="https://doi.org/10.1093/OBO/9780199772810-0038" class="uri">https://doi.org/10.1093/OBO/9780199772810-0038</a>.<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1093/OBO/9780199772810-0038">www</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>incollection{borstell_sign_2014,</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl and Sandler, Wendy and Aronoff, Mark},</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  booktitle <span class="ot">=</span> {Oxford Bibliographies Online<span class="sc">:</span> Linguistics},</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  editor <span class="ot">=</span> {Aronoff, Mark},</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {Oxford University Press},</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Sign Language Linguistics},</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>  doi <span class="ot">=</span> {<span class="fl">10.1093</span><span class="sc">/</span>OBO<span class="sc">/</span><span class="dv">9780199772810-0038</span>},</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2014</span>}</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-12" class="level3">
 <h3 class="anchored" data-anchor-id="section-12">2011</h3>
-<p><strong>Börstell, Carl</strong>. 2011. <em>Revisiting reduplication: Toward a description of reduplication in predicative signs in Swedish Sign Language</em>. Stockholm University MA thesis. <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-63510" class="uri">https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-63510</a><br>
-[ <a href="misc/borstell_bib.html#borstell_revisiting_2011">bib</a> | <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-63510">www</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2011. <em>Revisiting reduplication: Toward a description of reduplication in predicative signs in Swedish Sign Language</em>. Stockholm University MA thesis. <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-63510" class="uri">https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-63510</a></p>
+<ul>
+<li><a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-63510">www</a> | <a href="https://su.diva-portal.org/smash/get/diva2:450507/FULLTEXT01.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>mastersthesis{borstell_revisiting_2011,</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {Department of Linguistics, Stockholm University},</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>  school <span class="ot">=</span> {Stockholm University},</span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {{Revisiting reduplication<span class="sc">:</span> Toward a description of reduplication <span class="cf">in</span> predicative signs <span class="cf">in</span> Swedish Sign Language}},</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>  type <span class="ot">=</span> {{MA} thesis},</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2011</span>},</span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>urn.kb.se<span class="sc">/</span>resolve?urn<span class="ot">=</span>urn<span class="sc">:</span>nbn<span class="sc">:</span>se<span class="sc">:</span>su<span class="sc">:</span>diva<span class="dv">-63510</span>}</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 </section>
 <section id="section-13" class="level3">
 <h3 class="anchored" data-anchor-id="section-13">2008</h3>
-<p><strong>Börstell, Carl</strong>. 2008. <em>Grammatisk finithet i trumaí</em>. Stockholm University BA thesis. <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-8154" class="uri">https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-8154</a><br>
-[ <a href="misc/borstell_bib.html#borstell_grammatisk_2008">bib</a> | <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-8154">www</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2008. <em>Grammatisk finithet i trumaí</em>. Stockholm University BA thesis. <a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-8154" class="uri">https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-8154</a></p>
+<ul>
+<li><a href="https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-8154">www</a> | <a href="https://su.diva-portal.org/smash/get/diva2:199705/FULLTEXT01.pdf">pdf</a></li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Cite this</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="sc">@</span>mastersthesis{borstell_grammatisk_2008,</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  author <span class="ot">=</span> {Börstell, Carl},</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  publisher <span class="ot">=</span> {Department of Linguistics, Stockholm University},</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>  school <span class="ot">=</span> {Stockholm University},</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>  title <span class="ot">=</span> {Grammatisk finithet i trumaí},</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>  type <span class="ot">=</span> {{BA} thesis},</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>  year <span class="ot">=</span> {<span class="dv">2008</span>},</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>urn.kb.se<span class="sc">/</span>resolve?urn<span class="ot">=</span>urn<span class="sc">:</span>nbn<span class="sc">:</span>se<span class="sc">:</span>su<span class="sc">:</span>diva<span class="dv">-8154</span>}</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div></li>
+</ul>
 
 
 </section>
@@ -508,15 +1532,50 @@ ul.task-list li input[type="checkbox"] {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -595,7 +1654,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -604,8 +1664,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -619,6 +1740,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -781,44 +1903,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -916,6 +2048,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -35,18 +38,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="./media/cb.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-649a1b8473fa0ec0926fa695c7d03636.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6ec549f17b3c1ad282086bf4a84b78d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-649a1b8473fa0ec0926fa695c7d03636.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4684db6bb62690c00dbbc78a9a7cc085.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a0b3f7cd7d48692388d7e8299213a83e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-4684db6bb62690c00dbbc78a9a7cc085.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -102,6 +106,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -131,13 +136,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -231,6 +242,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -245,14 +257,14 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Calle Börstell</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -298,15 +310,19 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Name</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://borstell.github.io/misc/r4sl/">
+    <a class="dropdown-item" href="https://borstell.github.io/misc/r4sl">
  <span class="dropdown-text">R for SL linguistics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://borstell.github.io/misc/readelan">
+ <span class="dropdown-text">{readelan}</span></a>
   </li>  
     </ul>
   </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -314,8 +330,8 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -340,7 +356,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -364,113 +380,213 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="section" class="level3">
 <h3 class="anchored" data-anchor-id="section">2026</h3>
-<p><strong>Börstell, Carl</strong>. 2026. What data do we have? What data do we want?. HunSign, 30 November–2 December, 2026. Budapest, Hungary. (Invited keynote)</p>
-<p><strong>Börstell, Carl</strong>. 2026. Do non-signers perceive the two hands as plural? Higher seminar in Lingusitics, 22 October, 2026. Stockholm University, Sweden. (Invited presenter)</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2026. What data do we have? What data do we want? HunSIGN 2026, 30 November–1 December, 2026. Budapest, Hungary. (Invited keynote)</p></li>
+<li><p><strong>Börstell, Carl</strong>. 2026. Do non-signers perceive the two hands as plural? Higher seminar in Lingusitics, 22 October, 2026. Stockholm University, Sweden. (Invited presenter)</p></li>
+</ul>
 </section>
 <section id="section-1" class="level3">
 <h3 class="anchored" data-anchor-id="section-1">2025</h3>
-<p><strong>Börstell, Carl</strong>. 2025. Interactional sequences from signing patterns in the Swedish Sign Language Corpus. Sign CAFE 3, 18–19 September, 2025. University of Warsaw, Warsaw, Poland. (Poster)<br>
-[ <a href="pdfs/borstell_2025_poster.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2025. A glimpse into sign language corpus linguistics: the what, the how and the why. Nordic Innovations in Linguistics: Multi-method approaches for understanding language (LINNORD). University of Jyväskylä, Jyväskylä, Finland. (Invited keynote)<br>
-[ <a href="pdfs/borstell_2025_glimpse.pdf">slides</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2025. Identifying continuers in the Swedish Sign Language Corpus. Theoretical Issues in Sign Language Research 15 (TISLR 15). Addis Ababa University, Addis Ababa, Ethiopia. (Remote stage presentation)<br>
-[ <a href="https://doi.org/10.1515/lingvan-2024-0025">full paper</a> | <a href="pdfs/borstell_2025_identifying.pdf">slides</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2025. Interactional sequences from signing patterns in the Swedish Sign Language Corpus. Sign CAFE 3, 18–19 September, 2025. University of Warsaw, Warsaw, Poland. (Poster)<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell_2025_poster.pdf">pdf</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>. 2025. A glimpse into sign language corpus linguistics: the what, the how and the why. Nordic Innovations in Linguistics: Multi-method approaches for understanding language (LINNORD). University of Jyväskylä, Jyväskylä, Finland. (Invited keynote)<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell_2025_glimpse.pdf">slides</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>. 2025. Identifying continuers in the Swedish Sign Language Corpus. Theoretical Issues in Sign Language Research 15 (TISLR 15). Addis Ababa University, Addis Ababa, Ethiopia. (Remote stage presentation)<br>
+</p>
+<ul>
+<li><a href="https://doi.org/10.1515/lingvan-2024-0025">full paper</a> | <a href="pdfs/borstell_2025_identifying.pdf">slides</a></li>
+</ul></li>
+</ul>
 </section>
 <section id="section-2" class="level3">
 <h3 class="anchored" data-anchor-id="section-2">2024</h3>
-<p><strong>Börstell, Carl</strong>. 2024. Plural gestures: the two hands as an expression of multiplicity. LingLunch seminar series. University of Bergen, Norway. 11 December, 2024.</p>
-<p><strong>Börstell, Carl</strong>. 2024. Evaluating the Alignment of Utterances in the Swedish Sign Language Corpus. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Johanna Mesch &amp; Marc Schulder (eds.),&nbsp;<em>Proceedings of the LREC-COLING 2024 11th Workshop on the Representation and Processing of Sign Languages: Evaluation of Sign Language Resources</em>, 22–31. Torino, Italy: ELRA Language Resources Association (ELRA) and the International Committee on Computational Linguistics (ICCL).<br>
-[ <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24003.pdf">pdf</a> | <a href="pdfs/borstell_2024a_poster.pdf">poster</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2024. How to Approach Lexical Variation in Sign Language Corpora. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Johanna Mesch &amp; Marc Schulder (eds.),&nbsp;<em>Proceedings of the LREC-COLING 2024 11th Workshop on the Representation and Processing of Sign Languages: Evaluation of Sign Language Resources</em>, 222–229. Torino, Italy: ELRA Language Resources Association (ELRA) and the International Committee on Computational Linguistics (ICCL).<br>
-[ <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24026.pdf">pdf</a> | <a href="pdfs/borstell_2024b_poster.pdf">poster</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2024. Plural gestures: the two hands as an expression of multiplicity. LingLunch seminar series. University of Bergen, Norway. 11 December, 2024.</p></li>
+<li><p><strong>Börstell, Carl</strong>. 2024. Evaluating the Alignment of Utterances in the Swedish Sign Language Corpus. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Johanna Mesch &amp; Marc Schulder (eds.), <em>Proceedings of the LREC-COLING 2024 11th Workshop on the Representation and Processing of Sign Languages: Evaluation of Sign Language Resources</em>, 22–31. Torino, Italy: ELRA Language Resources Association (ELRA) and the International Committee on Computational Linguistics (ICCL).<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24003.pdf">pdf</a> | <a href="pdfs/borstell_2024a_poster.pdf">poster</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>. 2024. How to Approach Lexical Variation in Sign Language Corpora. In Eleni Efthimiou, Stavroula-Evita Fotinea, Thomas Hanke, Julie A. Hochgesang, Johanna Mesch &amp; Marc Schulder (eds.), <em>Proceedings of the LREC-COLING 2024 11th Workshop on the Representation and Processing of Sign Languages: Evaluation of Sign Language Resources</em>, 222–229. Torino, Italy: ELRA Language Resources Association (ELRA) and the International Committee on Computational Linguistics (ICCL).<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/24026.pdf">pdf</a> | <a href="pdfs/borstell_2024b_poster.pdf">poster</a></li>
+</ul></li>
+</ul>
 </section>
 <section id="section-3" class="level3">
 <h3 class="anchored" data-anchor-id="section-3">2023</h3>
-<p><strong>Börstell, Carl</strong>. 2023. <em>The (under-used) potential of sign language corpora</em>. NOH-HS Nordic Sign Language Corpus Network workshop. NTNU, Trondheim. 13 October, 2023. (Invited keynote)</p>
-<p>Simper-Allen, Pia &amp; <strong>Carl Börstell</strong>. 2023. <em>Lexical variation in Swedish Sign Language (STS): a pilot study.</em> SILC seminar series, HVL, Bergen. 29 August, 2023. (Invited talk)</p>
-<p><strong>Börstell, Carl</strong>. 2023. Ableist Language <em>Teching</em> over Sign Language Research. In <em>Workshop on Resources and Representations for Under-Resourced Languages and Domains</em>.<br>
-[ <a href="misc/borstell_bib.html#Borstell2023ableist">bib</a> | <a href="https://aclanthology.org/2023.resourceful-1.1">pdf</a> | <a href="pdfs/borstell2023_ableist.pdf">slides</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2023. Extracting Sign Language Articulation from Videos with MediaPipe. In <em>Proceedings of the 24th Nordic Conference on Computational Linguistics (NoDaLiDa)</em> (NEALT Proceedings Series, No.&nbsp;52), 169-178. Tórshavn, Faroe Islands: University of Tartu Library. <a href="https://aclanthology.org/2023.nodalida-1.18" class="uri">https://aclanthology.org/2023.nodalida-1.18</a>.<br>
-[ <a href="misc/borstell_bib.html#Borstell2023extracting">bib</a> | <a href="https://aclanthology.org/2023.nodalida-1.18.pdf">pdf</a> | <a href="pdfs/borstell2023_extracting.pdf">slides</a> ]</p>
-<p>Kimmelman, Vadim &amp; <strong>Carl Börstell</strong>. 2023. Iconicity and sign languages. Guest lecture at the thematic day organized by the Linguistics Student Council. UiB, Bergen, Norway. (Invited talk)</p>
-<p><strong>Börstell, Carl</strong>. 2023. Better letter: “My alphabet is better than yours”. Norsk forskningskonferanse om tegnspråk og døvesamfunn. NTNU, Trondheim, Norway. (not presented on site)<br>
-[ <a href="pdfs/borstell2023_poster.pdf">pdf</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2023. <em>The (under-used) potential of sign language corpora</em>. NOH-HS Nordic Sign Language Corpus Network workshop. NTNU, Trondheim. 13 October, 2023. (Invited keynote)</p></li>
+<li><p>Simper-Allen, Pia &amp; <strong>Carl Börstell</strong>. 2023. <em>Lexical variation in Swedish Sign Language (STS): a pilot study.</em> SILC seminar series, HVL, Bergen. 29 August, 2023. (Invited talk)</p></li>
+<li><p><strong>Börstell, Carl</strong>. 2023. Ableist Language <em>Teching</em> over Sign Language Research. In <em>Workshop on Resources and Representations for Under-Resourced Languages and Domains</em>.<br>
+</p>
+<ul>
+<li><a href="https://aclanthology.org/2023.resourceful-1.1.pdf">pdf</a> | <a href="borstell2023_ableist.pdf">slides</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>. 2023. Extracting Sign Language Articulation from Videos with MediaPipe. In <em>Proceedings of the 24th Nordic Conference on Computational Linguistics (NoDaLiDa)</em> (NEALT Proceedings Series, No.&nbsp;52), 169–178. Tórshavn, Faroe Islands: University of Tartu Library. <a href="https://aclanthology.org/2023.nodalida-1.18" class="uri">https://aclanthology.org/2023.nodalida-1.18</a>.<br>
+</p>
+<ul>
+<li><a href="https://aclanthology.org/2023.nodalida-1.18.pdf">pdf</a> | <a href="pdfs/borstell2023_extracting.pdf">slides</a></li>
+</ul></li>
+<li><p>Kimmelman, Vadim &amp; <strong>Carl Börstell</strong>. 2023. Iconicity and sign languages. Guest lecture at the thematic day organized by the Linguistics Student Council. UiB, Bergen, Norway. (Invited talk)</p></li>
+<li><p><strong>Börstell, Carl</strong>. 2023. Better letter: “My alphabet is better than yours”. Norsk forskningskonferanse om tegnspråk og døvesamfunn. NTNU, Trondheim, Norway. (not presented on site)<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell2023_poster.pdf">pdf</a></li>
+</ul></li>
+</ul>
 </section>
 <section id="section-4" class="level3">
 <h3 class="anchored" data-anchor-id="section-4">2022</h3>
-<p>Kimmelman, Vadim &amp; <strong>Carl Börstell</strong>. 2022. MOTHER-FATHER or FATHER-MOTHER?: Compounds with variable order in RSL and STS. Theoretical Issues in Sign Language Research 14 (TISLR 14). Minpaku University, Japan.<br>
-[ <a href="pdfs/kimmelman_borstell2022_poster.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2022. Introducing the signglossR Package. 10th Workshop on the Representation and Processing of Sign Languages: Multilingual Sign Language Resources. Language Resources and Evaluation Conference (LREC 13). (Pre-recorded talk)<br>
-[ <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/22006.html">demo</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/22006.pdf">pdf</a> ]</p>
+<ul>
+<li><p>Kimmelman, Vadim &amp; <strong>Carl Börstell</strong>. 2022. MOTHER-FATHER or FATHER-MOTHER?: Compounds with variable order in RSL and STS. Theoretical Issues in Sign Language Research 14 (TISLR 14). Minpaku University, Japan.<br>
+</p>
+<ul>
+<li><a href="pdfs/kimmelman_borstell2022_poster.pdf">pdf</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>. 2022. Introducing the signglossR Package. 10th Workshop on the Representation and Processing of Sign Languages: Multilingual Sign Language Resources. Language Resources and Evaluation Conference (LREC 13). (Pre-recorded talk)<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/22006.html">demo</a> | <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/22006.pdf">pdf</a></li>
+</ul></li>
+</ul>
 </section>
 <section id="section-5" class="level3">
 <h3 class="anchored" data-anchor-id="section-5">2020</h3>
-<p><strong>Börstell, Carl</strong> &amp; Felicia Bisnath. 2020. On islands in the sea: Swedish preposition usage with island nations. High Desert Linguistics Society 14 (HDLS 14). University of New Mexico, Albuquerque, USA.<br>
-[ <a href="https://osf.io/d9a7f/">www</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2020. Isn’t it iconic? (Don’t you think?). Higher Seminar in Linguistics. Stockholm University, Sweden. (Invited talk) Börstell, Carl. 2020. Isn’t it iconic? (Don’t you think?). PPLS Linguistic Circle seminar series. University of Edinburgh, UK. (Invited talk)</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong> &amp; Felicia Bisnath. 2020. On islands in the sea: Swedish preposition usage with island nations. High Desert Linguistics Society 14 (HDLS 14). University of New Mexico, Albuquerque, USA.<br>
+</p>
+<ul>
+<li><a href="https://osf.io/d9a7f/">www</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>. 2020. Isn’t it iconic? (Don’t you think?). Higher Seminar in Linguistics. Stockholm University, Sweden. (Invited talk) Börstell, Carl. 2020. Isn’t it iconic? (Don’t you think?). PPLS Linguistic Circle seminar series. University of Edinburgh, UK. (Invited talk)</p></li>
+</ul>
 </section>
 <section id="section-6" class="level3">
 <h3 class="anchored" data-anchor-id="section-6">2019</h3>
-<p><strong>Börstell, Carl</strong>, Onno Crasborn &amp; Lori Whynot. 2019. True friends or false friends? Lexical similarity for predicting cross-signing success. Theoretical Issues in Sign Language Research 13 (TISLR 13). University of Hamburg, Germany.<br>
-[ <a href="pdfs/borstell_et_al2019_presentation.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>, Onno Crasborn &amp; Adam Schembri. 2019. Signs of reduction: Frequency, duration, and signing rate in three sign language corpora. Theoretical Issues in Sign Language Research 13 (TISLR 13). University of Hamburg, Germany.<br>
-[ <a href="pdfs/borstell_et_al2019_poster.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong> &amp; Ryan Lepic. 2019. Spatial metaphors in antonym pairs across sign languages. Theoretical Issues in Sign Language Research 13 (TISLR 13). University of Hamburg, Germany.<br>
-[ <a href="pdfs/borstell_lepic2019_poster.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2019. Grammaticalization of differential object marking (DOM) across sign languages. Amsterdam Center for Language and Communication seminar series. University of Amsterdam, NL. (Invited talk)</p>
-<p><strong>Börstell, Carl</strong>. 2019. Metaphorical height contrasts across sign languages and in cross-signing. Gesture–Sign Workshop Prague 2019. Charles University, Prague, Czech Republic.<br>
-[ <a href="pdfs/borstell2019_poster.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2019. Vertical metaphors in sign language antonyms. The 12th International Symposium on Iconicity in Language and Literature. Lund University, Sweden.</p>
-<p><strong>Börstell, Carl</strong>. 2019. Metaphorical height contrasts across sign languages and in cross-signing. CLS Colloquium. Radboud University, Nijmegen, NL. (Invited talk)</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>, Onno Crasborn &amp; Lori Whynot. 2019. True friends or false friends? Lexical similarity for predicting cross-signing success. Theoretical Issues in Sign Language Research 13 (TISLR 13). University of Hamburg, Germany.<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell_et_al2019_presentation.pdf">pdf</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>, Onno Crasborn &amp; Adam Schembri. 2019. Signs of reduction: Frequency, duration, and signing rate in three sign language corpora. Theoretical Issues in Sign Language Research 13 (TISLR 13). University of Hamburg, Germany.<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell_et_al2019_poster.pdf">pdf</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong> &amp; Ryan Lepic. 2019. Spatial metaphors in antonym pairs across sign languages. Theoretical Issues in Sign Language Research 13 (TISLR 13). University of Hamburg, Germany.<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell_lepic2019_poster.pdf">pdf</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>. 2019. Grammaticalization of differential object marking (DOM) across sign languages. Amsterdam Center for Language and Communication seminar series. University of Amsterdam, NL. (Invited talk)</p></li>
+<li><p><strong>Börstell, Carl</strong>. 2019. Metaphorical height contrasts across sign languages and in cross-signing. Gesture–Sign Workshop Prague 2019. Charles University, Prague, Czech Republic.<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell2019_poster.pdf">pdf</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>. 2019. Vertical metaphors in sign language antonyms. The 12th International Symposium on Iconicity in Language and Literature. Lund University, Sweden.</p></li>
+<li><p><strong>Börstell, Carl</strong>. 2019. Metaphorical height contrasts across sign languages and in cross-signing. CLS Colloquium. Radboud University, Nijmegen, NL. (Invited talk)</p></li>
+</ul>
 </section>
 <section id="section-7" class="level3">
 <h3 class="anchored" data-anchor-id="section-7">2018</h3>
-<p><strong>Börstell, Carl</strong>. 2018. Iconicity of articulators and locations in 31 sign languages. Sign Pop-Up Series, Radboud University, Nijmegen, NL. (Invited talk)</p>
-<p><strong>Börstell, Carl</strong>, Robert Östling &amp; Servane Courtaux. 2018. Iconicity of articulators and locations in 31 sign languages. The first international workshop on cognitive and functional explorations in sign language linguistics (Sign CAFE 1), University of Birmingham, UK.</p>
-<p><strong>Börstell, Carl</strong>. 2018. Articulatory plurality as a universal iconic strategy. IMPRS Conference 2018. Max Planck Institute for Psycholinguistics, Nijmegen, The Netherlands.<br>
-[ <a href="pdfs/borstell2018_poster.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>, Tommi Jantunen, Johanna Mesch, Vadim Kimmelman, Marloes Oomen &amp; Vanja de Lint. 2018. Transitivity prominence within and across modalities. Argument Structure across Modalities (ASAM2018) workshop. University of Amsterdam, The Netherlands.</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2018. Iconicity of articulators and locations in 31 sign languages. Sign Pop-Up Series, Radboud University, Nijmegen, NL. (Invited talk)</p></li>
+<li><p><strong>Börstell, Carl</strong>, Robert Östling &amp; Servane Courtaux. 2018. Iconicity of articulators and locations in 31 sign languages. The first international workshop on cognitive and functional explorations in sign language linguistics (Sign CAFE 1), University of Birmingham, UK.</p></li>
+<li><p><strong>Börstell, Carl</strong>. 2018. Articulatory plurality as a universal iconic strategy. IMPRS Conference 2018. Max Planck Institute for Psycholinguistics, Nijmegen, The Netherlands.<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell2018_poster.pdf">pdf</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>, Tommi Jantunen, Johanna Mesch, Vadim Kimmelman, Marloes Oomen &amp; Vanja de Lint. 2018. Transitivity prominence within and across modalities. Argument Structure across Modalities (ASAM2018) workshop. University of Amsterdam, The Netherlands.</p></li>
+</ul>
 </section>
 <section id="section-8" class="level3">
 <h3 class="anchored" data-anchor-id="section-8">2017</h3>
-<p><strong>Börstell, Carl</strong>. 2017. There’s something about PERSON: Grammaticalization of DOM in sign languages. Diachrony of Differential Object Marking workshop. INaLCO, Paris, France.</p>
-<p>Koptjevskaja-Tamm, Maria, Matti Miestamo &amp; <strong>Carl Börstell</strong>. 2017. Impossible but not difficult: A typological study of lexical vs.&nbsp;derived antonyms. 50th Annual Meeting of the Societas Linguistica Europaea (SLE 2017). University of Zürich, Switzerland.</p>
-<p>Jantunen, Tommi, Johanna Mesch &amp; <strong>Carl Börstell</strong>. 2017. GIVE or TAKE – Transitivity prominence of FinSL and SSL verbs. Corpus-based approaches to sign language linguistics: Into the second decade. University of Birmingham, UK.</p>
-<p><strong>Börstell, Carl</strong>, Moa Gärdenfors, Robert Östling &amp; Mats Wirén. 2017. Approaching language technology: Annotating the Swedish Sign Language Corpus with Universal Dependencies. Corpus-based approaches to sign language linguistics: Into the second decade. University of Birmingham, UK.</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2017. There’s something about PERSON: Grammaticalization of DOM in sign languages. Diachrony of Differential Object Marking workshop. INaLCO, Paris, France.</p></li>
+<li><p>Koptjevskaja-Tamm, Maria, Matti Miestamo &amp; <strong>Carl Börstell</strong>. 2017. Impossible but not difficult: A typological study of lexical vs.&nbsp;derived antonyms. 50th Annual Meeting of the Societas Linguistica Europaea (SLE 2017). University of Zürich, Switzerland.</p></li>
+<li><p>Jantunen, Tommi, Johanna Mesch &amp; <strong>Carl Börstell</strong>. 2017. GIVE or TAKE – Transitivity prominence of FinSL and SSL verbs. Corpus-based approaches to sign language linguistics: Into the second decade. University of Birmingham, UK.</p></li>
+<li><p><strong>Börstell, Carl</strong>, Moa Gärdenfors, Robert Östling &amp; Mats Wirén. 2017. Approaching language technology: Annotating the Swedish Sign Language Corpus with Universal Dependencies. Corpus-based approaches to sign language linguistics: Into the second decade. University of Birmingham, UK.</p></li>
+</ul>
 </section>
 <section id="section-9" class="level3">
 <h3 class="anchored" data-anchor-id="section-9">2016</h3>
-<p><strong>Börstell, Carl</strong>, Ryan Lepic &amp; Gal Belsitzman. 2016. A show of hands: Plurality as a feature of two-handed forms in silent gesture. 7th Conference of the International Society for Gesture Studies (ISGS 7). Sorbonne Nouvelle University, Paris, France.</p>
-<p><strong>Börstell, Carl</strong>, Mats Wirén, Johanna Mesch &amp; Moa Gärdenfors. 2016. Towards an annotation of syntactic structure in Swedish Sign Language. 7th workshop on the Representation and Processing of Sign Languages: Corpus Mining. Language Resources and Evaluation Conference (LREC 10). Portorož, Slovenia.<br>
-[ <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16025.pdf">pdf</a> ]</p>
-<p><strong>Börstell</strong>, Carl &amp; Robert Östling. 2016. Visualizing lects in a sign language corpus: Mining lexical variation data in lects of Swedish Sign Language. 7th workshop on the Representation and Processing of Sign Languages: Corpus Mining. Language Resources and Evaluation Conference (LREC 10). Portorož, Slovenia.<br>
-[ <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16004.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>, Robert Östling, Johanna Mesch, Kristina Nilsson Björkenstam, Johan Sjons, Lars Wallin, Mats Wirén &amp; Thomas Hörberg. 2016. Distribution and duration of signs and parts of speech in Swedish Sign Language. Theoretical Issues in Sign Language Research 12 (TISLR 12). La Trobe University, Melbourne, Australia. [Awarded SLLS Best Student Presentation Prize]</p>
-<p><strong>Börstell, Carl</strong>, Ryan Lepic &amp; Gal Belsitzman. 2016. Lexical plurality in sign language lexicons: It takes two! Theoretical Issues in Sign Language Research 12 (TISLR 12). La Trobe University, Melbourne, Australia.<br>
-[ <a href="pdfs/borstell_et_al2016_poster.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>. 2016. Taking it PERSONally: The form and function of the case-marked pronoun OBJ-PRO in Swedish Sign Language. Theoretical Issues in Sign Language Research 12 (TISLR 12). La Trobe University, Melbourne, Australia.<br>
-[ <a href="pdfs/borstell2016_poster.pdf">pdf</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>, Ryan Lepic &amp; Gal Belsitzman. 2016. A show of hands: Plurality as a feature of two-handed forms in silent gesture. 7th Conference of the International Society for Gesture Studies (ISGS 7). Sorbonne Nouvelle University, Paris, France.</p></li>
+<li><p><strong>Börstell, Carl</strong>, Mats Wirén, Johanna Mesch &amp; Moa Gärdenfors. 2016. Towards an annotation of syntactic structure in Swedish Sign Language. 7th workshop on the Representation and Processing of Sign Languages: Corpus Mining. Language Resources and Evaluation Conference (LREC 10). Portorož, Slovenia.<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16025.pdf">pdf</a></li>
+</ul></li>
+<li><p><strong>Börstell</strong>, Carl &amp; Robert Östling. 2016. Visualizing lects in a sign language corpus: Mining lexical variation data in lects of Swedish Sign Language. 7th workshop on the Representation and Processing of Sign Languages: Corpus Mining. Language Resources and Evaluation Conference (LREC 10). Portorož, Slovenia.<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/16004.pdf">pdf</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>, Robert Östling, Johanna Mesch, Kristina Nilsson Björkenstam, Johan Sjons, Lars Wallin, Mats Wirén &amp; Thomas Hörberg. 2016. Distribution and duration of signs and parts of speech in Swedish Sign Language. Theoretical Issues in Sign Language Research 12 (TISLR 12). La Trobe University, Melbourne, Australia. [Awarded SLLS Best Student Presentation Prize]</p></li>
+<li><p><strong>Börstell, Carl</strong>, Ryan Lepic &amp; Gal Belsitzman. 2016. Lexical plurality in sign language lexicons: It takes two! Theoretical Issues in Sign Language Research 12 (TISLR 12). La Trobe University, Melbourne, Australia.<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell_et_al2016_poster.pdf">pdf</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>. 2016. Taking it PERSONally: The form and function of the case-marked pronoun OBJ-PRO in Swedish Sign Language. Theoretical Issues in Sign Language Research 12 (TISLR 12). La Trobe University, Melbourne, Australia.<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell2016_poster.pdf">pdf</a></li>
+</ul></li>
+</ul>
 </section>
 <section id="section-10" class="level3">
 <h3 class="anchored" data-anchor-id="section-10">2014</h3>
-<p><strong>Börstell, Carl</strong>, Gal Belsitzman &amp; Ryan Lepic. 2014. Two-handedness in gesture and sign: Comparing the silent gestures of hearing non-signers with the signs of sign language. 6th Conference of the International Society for Gesture Studies (ISGS 6). University of California, San Diego, San Diego, CA, USA. [Awarded ISGS Best Student Poster Prize]<br>
-[ <a href="pdfs/borstell_et_al2014_poster.pdf">pdf</a> ]</p>
-<p><strong>Börstell, Carl</strong>, Johanna Mesch &amp; Lars Wallin. 2014. Segmenting the Swedish Sign Language Corpus: On the possibilities of using visual cues as a basis for syntactic segmentation. 6th Workshop on the Representation and Processing of Sign Languages: Beyond the Manual Channel [at the Language Resources and Evaluation Conference (LREC)]. Harpa, Reykjavík, Iceland.<br>
-[ <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/14023.pdf">pdf</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>, Gal Belsitzman &amp; Ryan Lepic. 2014. Two-handedness in gesture and sign: Comparing the silent gestures of hearing non-signers with the signs of sign language. 6th Conference of the International Society for Gesture Studies (ISGS 6). University of California, San Diego, San Diego, CA, USA. [Awarded ISGS Best Student Poster Prize]<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell_et_al2014_poster.pdf">pdf</a></li>
+</ul></li>
+<li><p><strong>Börstell, Carl</strong>, Johanna Mesch &amp; Lars Wallin. 2014. Segmenting the Swedish Sign Language Corpus: On the possibilities of using visual cues as a basis for syntactic segmentation. 6th Workshop on the Representation and Processing of Sign Languages: Beyond the Manual Channel [at the Language Resources and Evaluation Conference (LREC)]. Harpa, Reykjavík, Iceland.<br>
+</p>
+<ul>
+<li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/14023.pdf">pdf</a></li>
+</ul></li>
+</ul>
 </section>
 <section id="section-11" class="level3">
 <h3 class="anchored" data-anchor-id="section-11">2013</h3>
-<p><strong>Börstell, Carl</strong>. 2013. Revisiting Reduplication: Toward a description of reduplication in predicative signs in Swedish Sign Language. Theoretical Issues in Sign Language Research 11 (TISLR 11). University College of London, London, UK.<br>
-[ <a href="pdfs/borstell2013_poster.pdf">pdf</a> ]</p>
-<p>Lepic, Ryan, Gal Belsitzman, <strong>Carl Börstell</strong> &amp; Wendy Sandler. 2013. Motivation in two-handed signs: A cross-linguistic investigation of word forms. Poster presented at Theoretical Issues in Sign Language Linguistics 11 (TISLR 11). University College of London, London, UK. [Awarded SLLS Best Student Poster Prize]<br>
-[ <a href="pdfs/lepic_et_al2013_poster.pdf">pdf</a> ]</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2013. Revisiting Reduplication: Toward a description of reduplication in predicative signs in Swedish Sign Language. Theoretical Issues in Sign Language Research 11 (TISLR 11). University College of London, London, UK.<br>
+</p>
+<ul>
+<li><a href="pdfs/borstell2013_poster.pdf">pdf</a></li>
+</ul></li>
+<li><p>Lepic, Ryan, Gal Belsitzman, <strong>Carl Börstell</strong> &amp; Wendy Sandler. 2013. Motivation in two-handed signs: A cross-linguistic investigation of word forms. Poster presented at Theoretical Issues in Sign Language Linguistics 11 (TISLR 11). University College of London, London, UK. [Awarded SLLS Best Student Poster Prize]<br>
+</p>
+<ul>
+<li><a href="pdfs/lepic_et_al2013_poster.pdf">pdf</a></li>
+</ul></li>
+</ul>
 <p>Lepic, Ryan, Gal Belsitzman, <strong>Carl Börstell</strong> &amp; Wendy Sandler. 2013. Motivation in two-handed signs. Minerva-Gentner symposium: Emergent Languages and Cultural Evolution. Max Planck Gesellschaft/Minerva Foundation, Nijmegen, Netherlands.</p>
-<p><strong>Börstell, Carl</strong>. 2013. Aspects of Swedish Sign Language reduplication. Olomouc Linguistic Colloquium 2013 (Olinco 2013). Palacký University, Olomouc, Czech Republic.</p>
+<ul>
+<li><strong>Börstell, Carl</strong>. 2013. Aspects of Swedish Sign Language reduplication. Olomouc Linguistic Colloquium 2013 (Olinco 2013). Palacký University, Olomouc, Czech Republic.</li>
+</ul>
 </section>
 <section id="section-12" class="level3">
 <h3 class="anchored" data-anchor-id="section-12">2012</h3>
-<p><strong>Börstell, Carl</strong>. 2012. Revisiting Reduplication: Toward a description of reduplication in predicative signs in Swedish Sign Language. 2nd International Graduate Student Conference on Diverse Approaches to Linguistics (IGDAL 2). Tel Aviv University, Tel Aviv, Israel.</p>
-<p><strong>Börstell, Carl</strong>. 2011. Negation in Swedish Sign Language. Workshop on Negation in Uralic Languages. Stockholm University, Stockholm, Sweden.</p>
+<ul>
+<li><p><strong>Börstell, Carl</strong>. 2012. Revisiting Reduplication: Toward a description of reduplication in predicative signs in Swedish Sign Language. 2nd International Graduate Student Conference on Diverse Approaches to Linguistics (IGDAL 2). Tel Aviv University, Tel Aviv, Israel.</p></li>
+<li><p><strong>Börstell, Carl</strong>. 2011. Negation in Swedish Sign Language. Workshop on Negation in Uralic Languages. Stockholm University, Stockholm, Sweden.</p></li>
+</ul>
 
 
 </section>
@@ -480,15 +596,50 @@ ul.task-list li input[type="checkbox"] {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -567,7 +718,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -576,8 +728,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -591,6 +804,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -753,44 +967,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -888,6 +1112,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
